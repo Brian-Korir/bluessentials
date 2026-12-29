@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Euro profile cylinder door lock with keys">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf3ff"/>
+      <stop offset="1" stop-color="#d5e1fb"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset=".5" stop-color="#cbd8e9"/>
+      <stop offset="1" stop-color="#8ea2bd"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3ad"/>
+      <stop offset=".55" stop-color="#ffb24d"/>
+      <stop offset="1" stop-color="#e07c12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="650" cy="140" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".32"/>
+  <ellipse cx="400" cy="672" rx="250" ry="32" fill="#0b1f3a" opacity=".09"/>
+
+  <!-- cylinder body -->
+  <g transform="rotate(-8 320 400)">
+    <path d="M240 300V232a42 42 0 0 1 42-42h76a42 42 0 0 1 42 42v68a108 108 0 0 1 0 200v68a42 42 0 0 1-42 42h-76a42 42 0 0 1-42-42v-68a108 108 0 0 1 0-200Z" fill="url(#steel)" stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M268 216a30 30 0 0 1 24-10" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+    <circle cx="320" cy="250" r="18" fill="#0b1f3a" opacity=".28"/>
+    <circle cx="320" cy="550" r="18" fill="#0b1f3a" opacity=".28"/>
+    <circle cx="320" cy="400" r="66" fill="#eef3fa" stroke="#0b1f3a" stroke-width="10"/>
+    <circle cx="320" cy="390" r="21" fill="#0b1f3a"/>
+    <path d="M311 398h18l7 52h-32Z" fill="#0b1f3a"/>
+    <text x="320" y="482" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#0b1f3a">BLU</text>
+  </g>
+
+  <!-- key -->
+  <g transform="rotate(18 590 430)">
+    <circle cx="590" cy="300" r="72" fill="url(#brass)" stroke="#0b1f3a" stroke-width="14"/>
+    <circle cx="590" cy="300" r="30" fill="#d5e1fb" stroke="#0b1f3a" stroke-width="12"/>
+    <path d="M566 360h48v250l-24 34-24-34Z" fill="url(#brass)" stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M614 500h30v24h-30zM614 548h24v24h-24zM566 524h22v24h-22z" fill="url(#brass)" stroke="#0b1f3a" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M580 372v160" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Industrial safety helmet">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4e6"/>
+      <stop offset="1" stop-color="#ffe0c2"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd978"/>
+      <stop offset=".5" stop-color="#ffb02e"/>
+      <stop offset="1" stop-color="#f08a00"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc44d"/>
+      <stop offset="1" stop-color="#e67e00"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="140" r="190" fill="#ffffff" opacity=".45"/>
+  <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".38"/>
+  <ellipse cx="400" cy="642" rx="270" ry="34" fill="#0b1f3a" opacity=".1"/>
+
+  <!-- shell -->
+  <path d="M176 470c0-168 104-284 232-284s232 116 232 284Z" fill="url(#shell)" stroke="#0b1f3a" stroke-width="15" stroke-linejoin="round"/>
+  <!-- highlight -->
+  <path d="M222 420c10-104 70-180 148-202" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+
+  <!-- center ridge -->
+  <path d="M376 188c-22 82-26 196-16 282h84c14-88 10-200-18-282Z" fill="#ffd978" stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M398 210c-10 60-12 130-8 190" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+
+  <!-- side ridges -->
+  <path d="M280 250c-32 60-46 134-42 210M530 250c32 60 46 134 42 210" fill="none" stroke="#0b1f3a" stroke-width="11" stroke-linecap="round" opacity=".55"/>
+
+  <!-- brim -->
+  <path d="M116 462h568c14 0 24 12 22 26-6 36-46 56-112 56H206c-66 0-106-20-112-56-2-14 8-26 22-26Z" fill="url(#brim)" stroke="#0b1f3a" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M162 506h476" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+
+  <!-- logo badge -->
+  <circle cx="470" cy="392" r="52" fill="#0b1f3a"/>
+  <path d="M446 368h18c14 0 22 7 22 16 0 6-3 11-9 13 8 2 12 8 12 15 0 11-9 18-24 18h-19V368Zm12 11v12h7c5 0 8-2 8-6s-3-6-8-6h-7Zm0 23v13h8c6 0 9-3 9-6s-3-7-9-7h-8Z" fill="#ffffff"/>
+  <circle cx="494" cy="354" r="11" fill="#ff7a1a" stroke="#ffb02e" stroke-width="4"/>
+
+  <!-- chin strap hint -->
+  <path d="M232 556c46 50 290 50 336 0" fill="none" stroke="#0b1f3a" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 26" opacity=".55"/>
+</svg>

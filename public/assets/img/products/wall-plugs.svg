@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Plastic wall plugs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4e8"/>
+      <stop offset="1" stop-color="#ffe0c4"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb066"/>
+      <stop offset="1" stop-color="#f26d0c"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ea4ff"/>
+      <stop offset="1" stop-color="#1550e0"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a648a"/>
+      <stop offset="1" stop-color="#0b1f3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="140" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".36"/>
+  <ellipse cx="400" cy="700" rx="230" ry="26" fill="#0b1f3a" opacity=".09"/>
+
+  <!-- left plug -->
+  <g transform="translate(282 170) rotate(-16)" stroke="#0b1f3a" stroke-width="12" stroke-linejoin="round">
+    <path d="M-40 40h80l-16 300-24 34-24-34Z" fill="url(#blue)"/>
+    <g fill="#ffffff" opacity=".35" stroke="none"><rect x="-33" y="90" width="66" height="20" rx="10"/><rect x="-30" y="150" width="60" height="20" rx="10"/><rect x="-27" y="210" width="54" height="20" rx="10"/><rect x="-24" y="270" width="48" height="20" rx="10"/></g>
+    <path d="M0 70v250" stroke="#0b1f3a" stroke-width="9" opacity=".6" fill="none"/>
+    <rect x="-62" y="0" width="124" height="44" rx="16" fill="url(#blue)"/>
+    <ellipse cx="0" cy="20" rx="26" ry="11" fill="#0b1f3a" opacity=".55"/>
+  </g>
+
+  <!-- right plug -->
+  <g transform="translate(518 180) rotate(16)" stroke="#0b1f3a" stroke-width="12" stroke-linejoin="round">
+    <path d="M-38 40h76l-15 286-23 32-23-32Z" fill="url(#orange)"/>
+    <g fill="#ffffff" opacity=".4" stroke="none"><rect x="-31" y="88" width="62" height="19" rx="9"/><rect x="-28" y="144" width="56" height="19" rx="9"/><rect x="-25" y="200" width="50" height="19" rx="9"/><rect x="-22" y="256" width="44" height="19" rx="9"/></g>
+    <path d="M0 70v236" stroke="#0b1f3a" stroke-width="9" opacity=".6" fill="none"/>
+    <rect x="-58" y="0" width="116" height="42" rx="16" fill="url(#orange)"/>
+    <ellipse cx="0" cy="19" rx="25" ry="11" fill="#0b1f3a" opacity=".55"/>
+  </g>
+
+  <!-- center plug -->
+  <g transform="translate(400 140)" stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M-44 44h88l-18 330-26 38-26-38Z" fill="url(#orange)"/>
+    <g fill="#ffffff" opacity=".42" stroke="none"><rect x="-36" y="98" width="72" height="22" rx="11"/><rect x="-33" y="162" width="66" height="22" rx="11"/><rect x="-29" y="226" width="58" height="22" rx="11"/><rect x="-26" y="290" width="52" height="22" rx="11"/></g>
+    <path d="M0 76v280" stroke="#0b1f3a" stroke-width="10" opacity=".62" fill="none"/>
+    <rect x="-68" y="0" width="136" height="48" rx="18" fill="url(#orange)"/>
+    <ellipse cx="0" cy="22" rx="30" ry="12" fill="#0b1f3a" opacity=".55"/>
+  </g>
+
+  <rect x="570" y="612" width="148" height="52" rx="26" fill="#1b5bff" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="644" y="646" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="23" font-weight="800" fill="#ffffff">100 PCS</text>
+</svg>
