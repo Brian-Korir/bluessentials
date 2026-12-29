@@ -6039,6 +6039,7 @@ a.contact-card-value:hover {
 }
 
 .panel {
+    position: relative;
     border: 1px solid var(--border);
     border-radius: 22px;
     background: #fff;
