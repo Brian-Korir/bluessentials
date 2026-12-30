@@ -430,6 +430,53 @@ function nav_categories(): array
     return $tree;
 }
 
+/**
+ * Flat list of category options ordered parent-first for admin selects and filters.
+ * Each item: ['id' => int, 'label' => string, 'depth' => 0|1].
+ */
+function category_options(): array
+{
+    try {
+        $rows = db()->query('SELECT id, parent_id, name FROM categories ORDER BY id ASC')->fetchAll();
+    } catch (Throwable $e) {
+        return [];
+    }
+
+    $parents = [];
+    foreach ($rows as $row) {
+        if ($row['parent_id'] === null) {
+            $parents[(int) $row['id']] = ['name' => $row['name'], 'children' => []];
+        }
+    }
+    foreach ($rows as $row) {
+        $pid = (int) $row['parent_id'];
+        if ($pid > 0 && isset($parents[$pid])) {
+            $parents[$pid]['children'][] = $row;
+        }
+    }
+
+    $options = [];
+    foreach ($parents as $pid => $parent) {
+        $options[] = ['id' => $pid, 'label' => $parent['name'], 'depth' => 0];
+        foreach ($parent['children'] as $child) {
+            $options[] = ['id' => (int) $child['id'], 'label' => $child['name'], 'depth' => 1];
+        }
+    }
+    return $options;
+}
+
+/**
+ * Unread contact messages for the admin sidebar badge.
+ */
+function unread_message_count(): int
+{
+    try {
+        return (int) db()->query('SELECT COUNT(*) FROM contact_messages WHERE is_read = 0')->fetchColumn();
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
 /* --------------------------------------------------------------------------
  * Inline SVG icon set (Lucide-style, 24px grid, stroke-based)
  * ----------------------------------------------------------------------- */

@@ -51,6 +51,15 @@ class AdminDashboardController
             "SELECT * FROM orders ORDER BY created_at DESC, id DESC LIMIT 6"
         )->fetchAll();
 
+        $recentMessages = [];
+        try {
+            $recentMessages = $pdo->query(
+                "SELECT * FROM contact_messages ORDER BY is_read ASC, created_at DESC, id DESC LIMIT 4"
+            )->fetchAll();
+        } catch (Throwable $e) {
+            $recentMessages = [];
+        }
+
         $topSellers = $pdo->query(
             "SELECT oi.product_name, oi.product_sku, SUM(oi.quantity) AS units_sold, SUM(oi.line_total) AS sales_value
              FROM order_items oi
@@ -71,6 +80,7 @@ class AdminDashboardController
             'lowStock' => $lowStock,
             'lowStockCount' => $lowStockCount,
             'recentOrders' => $recentOrders,
+            'recentMessages' => $recentMessages,
             'topSellers' => $topSellers,
             'threshold' => $threshold,
         ], 'admin');

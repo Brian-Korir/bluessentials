@@ -59,7 +59,7 @@ class AdminProductController
         $stmt->execute($params);
         $products = $stmt->fetchAll();
 
-        $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name ASC')->fetchAll();
+        $categories = category_options();
 
         $queryParams = [];
         if ($q !== '') {
@@ -100,6 +100,7 @@ class AdminProductController
             'price' => '',
             'compare_at_price' => '',
             'stock' => '0',
+            'units_sold' => '0',
             'unit' => 'piece',
             'featured' => 0,
             'is_active' => 1,
@@ -127,6 +128,7 @@ class AdminProductController
             'price' => $product['price'],
             'compare_at_price' => $product['compare_at_price'] !== null ? $product['compare_at_price'] : '',
             'stock' => (string) (int) $product['stock'],
+            'units_sold' => (string) (int) $product['units_sold'],
             'unit' => $product['unit'],
             'featured' => (int) $product['featured'],
             'is_active' => (int) $product['is_active'],
@@ -168,7 +170,7 @@ class AdminProductController
 
     private function renderForm(?array $product, array $input, array $errors): void
     {
-        $categories = db()->query('SELECT id, name FROM categories ORDER BY name ASC')->fetchAll();
+        $categories = category_options();
         $isEdit = $product !== null;
 
         render('admin/products/form', [
@@ -203,6 +205,7 @@ class AdminProductController
             'price' => trim((string) ($_POST['price'] ?? '')),
             'compare_at_price' => trim((string) ($_POST['compare_at_price'] ?? '')),
             'stock' => trim((string) ($_POST['stock'] ?? '')),
+            'units_sold' => trim((string) ($_POST['units_sold'] ?? '0')),
             'unit' => trim((string) ($_POST['unit'] ?? 'piece')),
             'featured' => !empty($_POST['featured']) ? 1 : 0,
             'is_active' => !empty($_POST['is_active']) ? 1 : 0,
@@ -272,6 +275,11 @@ class AdminProductController
         $stock = filter_var($input['stock'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
         if ($stock === false) {
             $errors['stock'] = 'Stock must be a whole number (0 or more).';
+        }
+
+        $unitsSold = filter_var($input['units_sold'] === '' ? '0' : $input['units_sold'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+        if ($unitsSold === false) {
+            $errors['units_sold'] = 'Units sold must be a whole number (0 or more).';
         }
 
         $specs = parse_specs($input['specs_text']);
@@ -368,6 +376,7 @@ class AdminProductController
             $price,
             $compareAt,
             (int) $stock,
+            (int) $unitsSold,
             $input['unit'],
             $newImagePath,
             (int) $input['featured'],
@@ -378,7 +387,7 @@ class AdminProductController
             if ($isEdit) {
                 $sql = "UPDATE products SET
                             category_id = ?, name = ?, slug = ?, sku = ?, short_description = ?, description = ?, specs = ?,
-                            price = ?, compare_at_price = ?, stock = ?, unit = ?, image = ?, featured = ?, is_active = ?
+                            price = ?, compare_at_price = ?, stock = ?, units_sold = ?, unit = ?, image = ?, featured = ?, is_active = ?
                         WHERE id = ?";
                 $params[] = $ignoreId;
                 $stmt = $pdo->prepare($sql);
@@ -386,8 +395,8 @@ class AdminProductController
             } else {
                 $sql = "INSERT INTO products
                             (category_id, name, slug, sku, short_description, description, specs,
-                             price, compare_at_price, stock, unit, image, featured, is_active)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                             price, compare_at_price, stock, units_sold, unit, image, featured, is_active)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute($params);
             }

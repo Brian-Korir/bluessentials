@@ -47,6 +47,7 @@ class AdminSettingController
         $limits = [
             'store_tagline' => 255,
             'store_phone' => 60,
+            'store_phone_alt' => 60,
             'store_whatsapp' => 20,
             'store_address' => 255,
             'store_hours' => 120,
@@ -112,13 +113,14 @@ class AdminSettingController
     private function defaults(): array
     {
         return [
-            'store_name' => 'BluEssentials Hardware',
-            'store_tagline' => '',
-            'store_email' => '',
-            'store_phone' => '',
-            'store_whatsapp' => '',
-            'store_address' => '',
-            'store_hours' => '',
+            'store_name' => 'Blue Essentials Ltd',
+            'store_tagline' => 'Construction Journey Re-imagined.',
+            'store_email' => 'info@blueessentials.co.ke',
+            'store_phone' => '+254 712 833 578',
+            'store_phone_alt' => '+254 741 444 333',
+            'store_whatsapp' => '254712833578',
+            'store_address' => 'Crystal Complex, Karuguru Road, Off Eastern Bypass, Nairobi, Kenya',
+            'store_hours' => 'Mon – Fri · 8:00 AM – 5:00 PM  ·  Sat · 8:00 AM – 2:00 PM',
             'announcement' => '',
             'currency_code' => 'KES',
             'currency_symbol' => 'KSh',

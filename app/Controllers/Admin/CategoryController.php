@@ -7,16 +7,19 @@ class AdminCategoryController
         require_admin();
 
         $categories = db()->query(
-            "SELECT c.*,
-                    (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id) AS product_count
+            "SELECT c.*, p.name AS parent_name,
+                    (SELECT COUNT(*) FROM products x WHERE x.category_id = c.id) AS product_count,
+                    (SELECT COUNT(*) FROM categories ch WHERE ch.parent_id = c.id) AS child_count
              FROM categories c
-             ORDER BY c.id ASC"
+             LEFT JOIN categories p ON p.id = c.parent_id
+             ORDER BY COALESCE(c.parent_id, c.id) ASC, c.parent_id IS NOT NULL ASC, c.id ASC"
         )->fetchAll();
 
         render('admin/categories/index', [
             'pageTitle' => 'Categories',
             'adminSection' => 'categories',
             'categories' => $categories,
+            'parentOptions' => db()->query('SELECT id, name FROM categories WHERE parent_id IS NULL ORDER BY name ASC')->fetchAll(),
             'icons' => $this->allowedIcons(),
         ], 'admin');
     }
@@ -30,8 +33,8 @@ class AdminCategoryController
             redirect('/admin/categories');
         }
 
-        $stmt = db()->prepare('INSERT INTO categories (name, slug, description, icon) VALUES (?, ?, ?, ?)');
-        $stmt->execute([$data['name'], $data['slug'], $data['description'], $data['icon']]);
+        $stmt = db()->prepare('INSERT INTO categories (parent_id, name, slug, description, icon) VALUES (?, ?, ?, ?, ?)');
+        $stmt->execute([$data['parent_id'], $data['name'], $data['slug'], $data['description'], $data['icon']]);
         flash('success', 'Category “' . $data['name'] . '” was created.');
         redirect('/admin/categories');
     }
@@ -45,6 +48,8 @@ class AdminCategoryController
             'pageTitle' => 'Edit category',
             'adminSection' => 'categories',
             'category' => $category,
+            'parentOptions' => $this->parentOptions((int) $category['id']),
+            'hasChildren' => $this->childCount((int) $category['id']) > 0,
             'icons' => $this->allowedIcons(),
             'errors' => [],
             'formAction' => url('/admin/categories/' . (int) $category['id']),
@@ -63,11 +68,14 @@ class AdminCategoryController
                 'pageTitle' => 'Edit category',
                 'adminSection' => 'categories',
                 'category' => array_merge($category, [
+                    'parent_id' => $data['parent_id'],
                     'name' => trim((string) ($_POST['name'] ?? '')),
                     'slug' => trim((string) ($_POST['slug'] ?? '')),
                     'description' => trim((string) ($_POST['description'] ?? '')),
                     'icon' => (string) ($_POST['icon'] ?? 'box'),
                 ]),
+                'parentOptions' => $this->parentOptions((int) $category['id']),
+                'hasChildren' => $this->childCount((int) $category['id']) > 0,
                 'icons' => $this->allowedIcons(),
                 'errors' => $data['errors'],
                 'formAction' => url('/admin/categories/' . (int) $category['id']),
@@ -75,8 +83,8 @@ class AdminCategoryController
             return;
         }
 
-        $stmt = db()->prepare('UPDATE categories SET name = ?, slug = ?, description = ?, icon = ? WHERE id = ?');
-        $stmt->execute([$data['name'], $data['slug'], $data['description'], $data['icon'], (int) $category['id']]);
+        $stmt = db()->prepare('UPDATE categories SET parent_id = ?, name = ?, slug = ?, description = ?, icon = ? WHERE id = ?');
+        $stmt->execute([$data['parent_id'], $data['name'], $data['slug'], $data['description'], $data['icon'], (int) $category['id']]);
         flash('success', 'Category updated successfully.');
         redirect('/admin/categories');
     }
@@ -92,6 +100,12 @@ class AdminCategoryController
 
         if ($count > 0) {
             flash('error', '“' . $category['name'] . '” still has ' . $count . ' product(s). Move or delete them before removing the category.');
+            redirect('/admin/categories');
+        }
+
+        $childCount = $this->childCount((int) $category['id']);
+        if ($childCount > 0) {
+            flash('error', '“' . $category['name'] . '” still has ' . $childCount . ' sub-categor' . ($childCount === 1 ? 'y' : 'ies') . '. Move or delete them before removing the category.');
             redirect('/admin/categories');
         }
 
@@ -112,12 +126,35 @@ class AdminCategoryController
         return $category;
     }
 
+    private function childCount(int $id): int
+    {
+        $stmt = db()->prepare('SELECT COUNT(*) FROM categories WHERE parent_id = ?');
+        $stmt->execute([$id]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Top-level categories that can act as a parent (excluding the category itself).
+     */
+    private function parentOptions(int $ignoreId): array
+    {
+        $stmt = db()->prepare('SELECT id, name FROM categories WHERE parent_id IS NULL AND id <> ? ORDER BY name ASC');
+        $stmt->execute([$ignoreId]);
+        return $stmt->fetchAll();
+    }
+
     private function allowedIcons(): array
     {
         return [
-            'door' => 'Door',
-            'droplet' => 'Plumbing / droplet',
             'bolt' => 'Fastener / bolt',
+            'screw' => 'Screw / fixing',
+            'cabinet' => 'Cabinet / MDF fittings',
+            'door' => 'Door',
+            'lock' => 'Lock / door hardware',
+            'tape' => 'Tape / roll',
+            'bath' => 'Bathroom / bath',
+            'pipe' => 'Pipe / pipework',
+            'droplet' => 'Plumbing / droplet',
             'tile' => 'Tiles / grid',
             'truck' => 'Delivery / site',
             'box' => 'General / box',
@@ -125,7 +162,7 @@ class AdminCategoryController
     }
 
     /**
-     * @return array{name:string,slug:string,description:?string,icon:string,errors:array}
+     * @return array{parent_id:?int,name:string,slug:string,description:?string,icon:string,errors:array}
      */
     private function validatedInput(?int $ignoreId): array
     {
@@ -133,6 +170,8 @@ class AdminCategoryController
         $slugInput = trim((string) ($_POST['slug'] ?? ''));
         $description = trim((string) ($_POST['description'] ?? ''));
         $icon = (string) ($_POST['icon'] ?? 'box');
+        $parentRaw = trim((string) ($_POST['parent_id'] ?? ''));
+        $parentId = $parentRaw === '' ? null : (int) $parentRaw;
         $errors = [];
 
         if ($name === '' || mb_strlen($name) > 100) {
@@ -145,10 +184,35 @@ class AdminCategoryController
             $icon = 'box';
         }
 
+        if ($parentId !== null) {
+            if ($parentId <= 0) {
+                $errors['parent_id'] = 'Choose a valid parent category, or leave it as a top-level department.';
+                $parentId = null;
+            } elseif ($ignoreId !== null && $parentId === $ignoreId) {
+                $errors['parent_id'] = 'A category cannot be its own parent.';
+                $parentId = null;
+            } else {
+                $parentStmt = db()->prepare('SELECT id, parent_id, name FROM categories WHERE id = ? LIMIT 1');
+                $parentStmt->execute([$parentId]);
+                $parent = $parentStmt->fetch();
+                if (!$parent) {
+                    $errors['parent_id'] = 'The selected parent category does not exist.';
+                    $parentId = null;
+                } elseif ($parent['parent_id'] !== null) {
+                    $errors['parent_id'] = 'Parent category must be a top-level department — sub-categories cannot be nested more than one level deep.';
+                    $parentId = null;
+                } elseif ($ignoreId !== null && $this->childCount($ignoreId) > 0) {
+                    $errors['parent_id'] = 'This category has sub-categories. Move or delete them before nesting it under another department.';
+                    $parentId = null;
+                }
+            }
+        }
+
         $slug = slugify($slugInput !== '' ? $slugInput : $name);
         $slug = $this->uniqueSlug($slug, $ignoreId);
 
         return [
+            'parent_id' => $parentId,
             'name' => $name,
             'slug' => $slug,
             'description' => $description !== '' ? $description : null,
