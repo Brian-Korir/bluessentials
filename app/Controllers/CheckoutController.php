@@ -155,7 +155,7 @@ class CheckoutController
                 "INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity, line_total)
                  VALUES (?, ?, ?, ?, ?, ?, ?)"
             );
-            $decrementStock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?');
+            $decrementStock = $pdo->prepare('UPDATE products SET stock = stock - ?, units_sold = units_sold + ? WHERE id = ? AND stock >= ?');
 
             foreach ($lockedLines as $line) {
                 $product = $line['product'];
@@ -171,7 +171,7 @@ class CheckoutController
                     $line['line_total'],
                 ]);
 
-                $decrementStock->execute([$quantity, (int) $product['id'], $quantity]);
+                $decrementStock->execute([$quantity, $quantity, (int) $product['id'], $quantity]);
                 if ($decrementStock->rowCount() !== 1) {
                     throw new DomainException('Stock changed while placing your order. Please review your cart and try again.');
                 }
@@ -240,7 +240,7 @@ class CheckoutController
 
         render('storefront/checkout', [
             'pageTitle' => 'Checkout',
-            'metaDescription' => 'Complete your BluEssentials Hardware order.',
+            'metaDescription' => 'Complete your ' . setting('store_name') . ' order.',
             'bodyClass' => 'page-checkout',
             'lines' => $lines,
             'totals' => $totals,

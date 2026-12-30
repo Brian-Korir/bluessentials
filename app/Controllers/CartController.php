@@ -9,7 +9,7 @@ class CartController
 
         render('storefront/cart', [
             'pageTitle' => 'Your cart',
-            'metaDescription' => 'Review the items in your BluEssentials Hardware cart before checking out.',
+            'metaDescription' => 'Review the items in your ' . setting('store_name') . ' cart before checking out.',
             'bodyClass' => 'page-cart',
             'lines' => $lines,
             'totals' => $totals,

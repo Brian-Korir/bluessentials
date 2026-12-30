@@ -384,24 +384,50 @@ function admin_user(): ?array
 }
 
 /**
- * Categories used in the storefront navigation and footer.
+ * Top-level categories used in the storefront navigation, footer and filters.
+ * Each parent carries a `children` list and a `total_count` (own + children).
  */
 function nav_categories(): array
 {
-    static $categories = null;
-    if ($categories === null) {
-        try {
-            $categories = db()->query(
-                "SELECT c.id, c.name, c.slug, c.description, c.icon,
-                        (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.is_active = 1) AS product_count
-                 FROM categories c
-                 ORDER BY c.id ASC"
-            )->fetchAll();
-        } catch (Throwable $e) {
-            $categories = [];
+    static $tree = null;
+    if ($tree !== null) {
+        return $tree;
+    }
+
+    $tree = [];
+    try {
+        $rows = db()->query(
+            "SELECT c.id, c.parent_id, c.name, c.slug, c.description, c.icon,
+                    (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.is_active = 1) AS product_count
+             FROM categories c
+             ORDER BY c.id ASC"
+        )->fetchAll();
+    } catch (Throwable $e) {
+        return $tree;
+    }
+
+    $parents = [];
+    foreach ($rows as $row) {
+        if ($row['parent_id'] === null) {
+            $row['children'] = [];
+            $row['own_count'] = (int) $row['product_count'];
+            $row['total_count'] = (int) $row['product_count'];
+            $parents[(int) $row['id']] = $row;
         }
     }
-    return $categories;
+    foreach ($rows as $row) {
+        $pid = (int) $row['parent_id'];
+        if ($pid > 0 && isset($parents[$pid])) {
+            $row['children'] = [];
+            $row['own_count'] = (int) $row['product_count'];
+            $row['total_count'] = (int) $row['product_count'];
+            $parents[$pid]['children'][] = $row;
+            $parents[$pid]['total_count'] += (int) $row['product_count'];
+        }
+    }
+
+    $tree = array_values($parents);
+    return $tree;
 }
 
 /* --------------------------------------------------------------------------
@@ -464,6 +490,12 @@ function icon(string $name, string $class = ''): string
             'star' => '<path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9Z"/>',
             'grid' => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
             'list' => '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+            'cabinet' => '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18"/><path d="M8.5 10v2.5"/><path d="M15.5 10v2.5"/>',
+            'tape' => '<circle cx="10.5" cy="10.5" r="7.5"/><circle cx="10.5" cy="10.5" r="3.5"/><path d="M15.8 15.8 21 21"/><path d="M10.5 17v.01"/>',
+            'bath' => '<path d="M4 12V6.5A2.5 2.5 0 0 1 6.5 4"/><path d="M2 12h20v3.5a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 15.5V12Z"/><path d="M6.5 20 5.5 22"/><path d="M17.5 20l1 2"/>',
+            'pipe' => '<path d="M4 8h9a4 4 0 0 1 4 4v4"/><rect x="1.5" y="5" width="4" height="6" rx="1.2"/><rect x="14" y="15.5" width="6" height="4" rx="1.2"/><path d="M8 11v.01"/>',
+            'screw' => '<path d="m14 3 7 7"/><path d="m10.5 6.5 7 7"/><path d="M13 10 4 19"/><path d="m6 15 3 3"/><path d="m4 19 1 1"/>',
+            'inbox' => '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/>',
         ];
     }
 

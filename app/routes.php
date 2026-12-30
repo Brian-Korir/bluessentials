@@ -12,6 +12,10 @@ $router->get('/shop', 'StorefrontController@shop');
 $router->get('/product/{slug}', 'StorefrontController@product');
 $router->get('/about', 'StorefrontController@about');
 $router->get('/contact', 'StorefrontController@contact');
+$router->post('/contact', 'StorefrontController@contactSubmit');
+$router->get('/faq', 'StorefrontController@faq');
+$router->get('/delivery-returns', 'StorefrontController@deliveryReturns');
+$router->get('/privacy', 'StorefrontController@privacy');
 
 /* ---------------------------------- Cart --------------------------------- */
 $router->get('/cart', 'CartController@index');
