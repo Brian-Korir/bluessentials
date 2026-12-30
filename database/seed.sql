@@ -31,7 +31,7 @@ INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
 
 INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `icon`) VALUES
 (1, 'Door Hardware', 'door-hardware', 'Hinges, closers, handles and locksets for every doorway.', 'door'),
-(2, 'Plumbing & Fittings', 'plumbing-fittings', 'Pipes, valves, taps and connectors built to hold.', 'pipe'),
+(2, 'Plumbing & Fittings', 'plumbing-fittings', 'Pipes, valves, taps and connectors built to hold.', 'droplet'),
 (3, 'Fasteners & Fixings', 'fasteners-fixings', 'Screws, anchors and plugs that keep it all together.', 'bolt'),
 (4, 'Tiling & Finishes', 'tiling-finishes', 'Tiles, adhesives and sealants for clean, lasting finishes.', 'tile'),
 (5, 'Site Essentials', 'site-essentials', 'Everyday consumables that keep the crew moving.', 'truck');
