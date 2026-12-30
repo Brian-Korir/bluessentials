@@ -42,7 +42,7 @@ try {
     echo "✔ Database `{$db['name']}` installed with demo catalog and settings.\n";
     echo "  Storefront : http://127.0.0.1:8000/\n";
     echo "  Admin      : http://127.0.0.1:8000/admin/login\n";
-    echo "  Email      : admin@bluessentials.test\n";
+    echo "  Email      : admin@blueessentials.co.ke\n";
     echo "  Password   : Admin@1234  (change this after your first sign-in)\n";
     echo "\nNext step: php -S 127.0.0.1:8000 -t public public/router.php\n";
 } catch (Throwable $e) {
