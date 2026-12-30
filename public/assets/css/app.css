@@ -9223,7 +9223,7 @@ a.contact-card-value:hover {
 }
 
 .toast-stack.toast-stack-admin {
-    top: 18px;
+    top: 82px;
     right: 22px;
     bottom: auto;
     z-index: 600;
@@ -9421,7 +9421,7 @@ a.contact-card-value:hover {
 
 @media (max-width: 640px) {
     .toast-stack.toast-stack-admin {
-        top: 14px;
+        top: 76px;
         right: 14px;
         left: 14px;
         bottom: auto;
