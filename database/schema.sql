@@ -1,4 +1,4 @@
--- BluEssentials Hardware — fresh database schema
+-- Blue Essentials Ltd — fresh database schema
 -- WARNING: re-running this file drops the existing store tables.
 
 CREATE DATABASE IF NOT EXISTS `bluessentials`
@@ -12,19 +12,23 @@ DROP TABLE IF EXISTS `order_items`;
 DROP TABLE IF EXISTS `orders`;
 DROP TABLE IF EXISTS `products`;
 DROP TABLE IF EXISTS `categories`;
+DROP TABLE IF EXISTS `contact_messages`;
 DROP TABLE IF EXISTS `admin_users`;
 DROP TABLE IF EXISTS `settings`;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE `categories` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `parent_id` INT UNSIGNED DEFAULT NULL,
   `name` VARCHAR(100) NOT NULL,
   `slug` VARCHAR(120) NOT NULL,
   `description` VARCHAR(255) DEFAULT NULL,
   `icon` VARCHAR(40) NOT NULL DEFAULT 'box',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_categories_slug` (`slug`)
+  UNIQUE KEY `uq_categories_slug` (`slug`),
+  KEY `idx_categories_parent` (`parent_id`),
+  CONSTRAINT `fk_categories_parent` FOREIGN KEY (`parent_id`) REFERENCES `categories` (`id`) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `products` (
@@ -39,6 +43,7 @@ CREATE TABLE `products` (
   `price` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   `compare_at_price` DECIMAL(12,2) DEFAULT NULL,
   `stock` INT NOT NULL DEFAULT 0,
+  `units_sold` INT UNSIGNED NOT NULL DEFAULT 0,
   `unit` VARCHAR(40) NOT NULL DEFAULT 'piece',
   `image` VARCHAR(255) DEFAULT NULL,
   `featured` TINYINT(1) NOT NULL DEFAULT 0,
@@ -91,6 +96,20 @@ CREATE TABLE `order_items` (
   KEY `idx_order_items_product` (`product_id`),
   CONSTRAINT `fk_order_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_order_items_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `contact_messages` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(150) NOT NULL,
+  `email` VARCHAR(190) NOT NULL,
+  `phone` VARCHAR(40) DEFAULT NULL,
+  `subject` VARCHAR(150) NOT NULL,
+  `message` TEXT NOT NULL,
+  `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_messages_read` (`is_read`),
+  KEY `idx_messages_created` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `admin_users` (
