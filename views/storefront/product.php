@@ -2,18 +2,24 @@
 /** @var array $product */
 /** @var array $specs */
 /** @var array $related */
+/** @var array|null $parentCategory */
 $stock = (int) $product['stock'];
 $inStock = $stock > 0;
+$unitsSold = (int) ($product['units_sold'] ?? 0);
 $stockState = product_stock_state($stock);
 $discount = discount_percent($product['price'], $product['compare_at_price']);
 $threshold = (float) setting('free_shipping_threshold', 15000);
 $flatRate = (float) setting('shipping_flat_rate', 500);
 $categoryUrl = url('/shop?category=' . urlencode($product['category_slug']));
+$parentUrl = $parentCategory ? url('/shop?category=' . urlencode($parentCategory['slug'])) : '';
 $phone = (string) setting('store_phone', '');
 $specRows = $specs;
+$specRows['Brand'] = (string) setting('store_name', 'Blue Essentials Ltd');
 $specRows['SKU'] = $product['sku'];
 $specRows['Sold as'] = $product['unit'];
-$specRows['Department'] = $product['category_name'];
+$specRows['Department'] = $parentCategory ? $parentCategory['name'] . ' — ' . $product['category_name'] : $product['category_name'];
+$relatedHeading = $parentCategory ? $parentCategory['name'] : $product['category_name'];
+$relatedUrl = $parentCategory ? $parentUrl : $categoryUrl;
 ?>
 
 <section class="product-page">
@@ -21,6 +27,9 @@ $specRows['Department'] = $product['category_name'];
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="<?= e(url('/')) ?>">Home</a><span>/</span>
             <a href="<?= e(url('/shop')) ?>">Shop</a><span>/</span>
+            <?php if ($parentCategory): ?>
+                <a href="<?= e($parentUrl) ?>"><?= e($parentCategory['name']) ?></a><span>/</span>
+            <?php endif; ?>
             <a href="<?= e($categoryUrl) ?>"><?= e($product['category_name']) ?></a><span>/</span>
             <span class="is-current"><?= e($product['name']) ?></span>
         </nav>
@@ -62,6 +71,13 @@ $specRows['Department'] = $product['category_name'];
                     </span>
                     <span class="meta-sep">·</span>
                     <span class="product-sku">SKU <?= e($product['sku']) ?></span>
+                </div>
+
+                <div class="product-stats product-page-stats">
+                    <span class="product-stat<?= $inStock ? '' : ' is-out' ?>">
+                        <span class="product-stat-dot"></span>Available: <strong><?= $stock ?></strong>
+                    </span>
+                    <span class="product-stat">Units sold: <strong><?= $unitsSold ?></strong></span>
                 </div>
 
                 <p class="product-lead"><?= e($product['short_description']) ?></p>
@@ -183,9 +199,9 @@ $specRows['Department'] = $product['category_name'];
                 <div class="section-head">
                     <div>
                         <span class="eyebrow"><span class="eyebrow-dot"></span> Complete the job</span>
-                        <h2>More from <?= e($product['category_name']) ?></h2>
+                        <h2>More from <?= e($relatedHeading) ?></h2>
                     </div>
-                    <a class="link-arrow" href="<?= e($categoryUrl) ?>">View department <?= icon('arrow-right', 'icon-sm') ?></a>
+                    <a class="link-arrow" href="<?= e($relatedUrl) ?>">View <?= $parentCategory ? 'department' : 'category' ?> <?= icon('arrow-right', 'icon-sm') ?></a>
                 </div>
                 <div class="product-grid product-grid-4">
                     <?php

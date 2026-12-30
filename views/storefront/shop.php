@@ -1,6 +1,7 @@
 <?php
 /** @var array $categories */
 /** @var array|null $activeCategory */
+/** @var array|null $activeParent */
 /** @var array $products */
 /** @var int $total */
 /** @var int $page */
@@ -20,22 +21,26 @@ $buildQuery = function (array $overrides = []) use ($queryParams) {
 
 $allCount = 0;
 foreach ($categories as $c) {
-    $allCount += (int) $c['product_count'];
+    $allCount += (int) $c['total_count'];
 }
 
 $hasActiveFilters = ($filters['category'] !== '' || $filters['q'] !== '' || $filters['in_stock']);
 $sortOptions = [
     'featured' => 'Recommended',
     'newest' => 'Newest arrivals',
+    'best_selling' => 'Best selling',
     'price_asc' => 'Price: low to high',
     'price_desc' => 'Price: high to low',
     'name_asc' => 'Name: A to Z',
 ];
 
 $heading = $activeCategory ? $activeCategory['name'] : ($filters['q'] !== '' ? 'Search results' : 'All products');
-$intro = $activeCategory
+$intro = ($activeCategory && !empty($activeCategory['description']))
     ? $activeCategory['description']
-    : 'Trade-grade hardware, fittings and finishes — organised so you can find the right part fast.';
+    : (($activeParent && !empty($activeParent['description']))
+        ? $activeParent['description']
+        : 'Fasteners, fixings, door hardware, bathroom fittings and more — organised so you can find the right part fast.');
+$eyebrow = $activeParent ? 'Sub-category' : ($activeCategory ? 'Department' : 'Full catalogue');
 ?>
 
 <section class="page-head page-head-shop">
@@ -46,6 +51,10 @@ $intro = $activeCategory
             <?php if ($activeCategory): ?>
                 <a href="<?= e(url('/shop')) ?>">Shop</a>
                 <span>/</span>
+                <?php if ($activeParent): ?>
+                    <a href="<?= e(url('/shop?category=' . urlencode($activeParent['slug']))) ?>"><?= e($activeParent['name']) ?></a>
+                    <span>/</span>
+                <?php endif; ?>
                 <span class="is-current"><?= e($activeCategory['name']) ?></span>
             <?php else: ?>
                 <span class="is-current">Shop</span>
@@ -53,7 +62,7 @@ $intro = $activeCategory
         </nav>
         <div class="page-head-row">
             <div>
-                <span class="eyebrow"><span class="eyebrow-dot"></span> <?= $activeCategory ? 'Department' : 'Full catalogue' ?></span>
+                <span class="eyebrow"><span class="eyebrow-dot"></span> <?= e($eyebrow) ?></span>
                 <h1><?= e($heading) ?><?php if (!$activeCategory && $filters['q'] !== ''): ?> <span class="text-muted">for “<?= e($filters['q']) ?>”</span><?php endif; ?></h1>
                 <p><?= e($intro) ?></p>
             </div>
@@ -88,11 +97,31 @@ $intro = $activeCategory
                             </a>
                         </li>
                         <?php foreach ($categories as $cat): ?>
-                            <li>
-                                <a class="filter-cat<?= $filters['category'] === $cat['slug'] ? ' is-active' : '' ?>" href="<?= e(url($buildQuery(['category' => $cat['slug']]))) ?>">
+                            <?php
+                            $isParentActive = $filters['category'] === $cat['slug'];
+                            $hasActiveChild = false;
+                            foreach ($cat['children'] as $child) {
+                                if ($filters['category'] === $child['slug']) {
+                                    $hasActiveChild = true;
+                                    break;
+                                }
+                            }
+                            ?>
+                            <li class="filter-cat-group<?= $hasActiveChild ? ' has-active-child' : '' ?>">
+                                <a class="filter-cat<?= $isParentActive ? ' is-active' : '' ?>" href="<?= e(url($buildQuery(['category' => $cat['slug']]))) ?>">
                                     <span><?= e($cat['name']) ?></span>
-                                    <small><?= (int) $cat['product_count'] ?></small>
+                                    <small><?= (int) $cat['total_count'] ?></small>
                                 </a>
+                                <?php if (!empty($cat['children'])): ?>
+                                    <div class="filter-subcats">
+                                        <?php foreach ($cat['children'] as $child): ?>
+                                            <a class="filter-subcat<?= $filters['category'] === $child['slug'] ? ' is-active' : '' ?>" href="<?= e(url($buildQuery(['category' => $child['slug']]))) ?>">
+                                                <span><?= e($child['name']) ?></span>
+                                                <small><?= (int) $child['own_count'] ?></small>
+                                            </a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
                             </li>
                         <?php endforeach; ?>
                     </ul>
@@ -154,7 +183,10 @@ $intro = $activeCategory
                 <?php if ($hasActiveFilters): ?>
                     <div class="active-filters">
                         <span class="active-filters-label">Active:</span>
-                        <?php if ($activeCategory): ?>
+                        <?php if ($activeParent): ?>
+                            <a class="filter-chip" href="<?= e(url($buildQuery(['category' => $activeParent['slug']]))) ?>"><?= e($activeParent['name']) ?> <?= icon('close', 'icon-xs') ?></a>
+                            <a class="filter-chip filter-chip-sub" href="<?= e(url($buildQuery(['category' => '']))) ?>"><?= e($activeCategory['name']) ?> <?= icon('close', 'icon-xs') ?></a>
+                        <?php elseif ($activeCategory): ?>
                             <a class="filter-chip" href="<?= e(url($buildQuery(['category' => '']))) ?>"><?= e($activeCategory['name']) ?> <?= icon('close', 'icon-xs') ?></a>
                         <?php endif; ?>
                         <?php if ($filters['q'] !== ''): ?>

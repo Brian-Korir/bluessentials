@@ -1,7 +1,8 @@
 <?php
 /** @var array $stats */
-$storeName = (string) setting('store_name', 'BluEssentials Hardware');
+$storeName = (string) setting('store_name', 'Blue Essentials Ltd');
 $threshold = (float) setting('free_shipping_threshold', 15000);
+$storeAddress = (string) setting('store_address', '');
 ?>
 
 <section class="page-head page-head-about">
@@ -13,8 +14,8 @@ $threshold = (float) setting('free_shipping_threshold', 15000);
         <div class="page-head-row">
             <div>
                 <span class="eyebrow"><span class="eyebrow-dot"></span> About <?= e($storeName) ?></span>
-                <h1>Good hardware shouldn’t be hard to find, specify or deliver.</h1>
-                <p>We are a hardware importer and supplier focused on the fittings and finishes that keep homes, offices and construction sites moving.</p>
+                <h1>Construction Journey Re-imagined.</h1>
+                <p>Blue Essentials Ltd is a Kenyan enterprise based in Nairobi, specialising in the importation and supply of leading fasteners, fixings, fittings and accessories for the building and interiors industry.</p>
             </div>
         </div>
     </div>
@@ -26,9 +27,9 @@ $threshold = (float) setting('free_shipping_threshold', 15000);
             <div class="about-story-copy">
                 <span class="eyebrow"><span class="eyebrow-dot"></span> Who we are</span>
                 <h2>One dependable source for the parts that finish the job.</h2>
-                <p>Door hinges that still line up after a thousand openings. Pipes and valves that hold pressure. Tiles, adhesives and sealants that look right and last. These are the details that decide whether a project is handed over on time — and whether it stays that way.</p>
-                <p><?= e($storeName) ?> was built to take the guesswork out of buying them. We import in volume, keep the fast-moving lines in stock, and price them so that contractors, developers, tradespeople and homeowners can all buy well.</p>
-                <p>Our team speaks your language: quantities, schedules, sites and specifications. Tell us what the job needs and we will help you get the right stock there with as little fuss as possible.</p>
+                <p>From MDF and gypsum screws to door locks, drawer rails, bathroom fittings, corner tapes and chrome pipes, we bring together the everyday components that complete a project properly. These are the details that decide whether a build is finished on time — and whether it stays that way.</p>
+                <p><?= e($storeName) ?> was founded to make those essentials easier to buy. We import high quality and competitively priced products directly, hold real stock of the fast-moving lines, and supply hardware retailers, turnkey project contractors and individual home developers across Kenya.</p>
+                <p>Our team understands quantities, schedules, sites and specifications. Tell us what the job needs and we will help you get the right stock there with as little fuss as possible.</p>
                 <div class="about-story-actions">
                     <a class="btn btn-primary" href="<?= e(url('/shop')) ?>">Explore the catalogue <?= icon('arrow-right', 'icon-sm') ?></a>
                     <a class="btn btn-outline" href="<?= e(url('/contact')) ?>">Talk to our team</a>
@@ -39,7 +40,7 @@ $threshold = (float) setting('free_shipping_threshold', 15000);
                 <div class="about-visual-card">
                     <img src="<?= e(asset('assets/img/logo-mark.svg')) ?>" alt="" width="64" height="64">
                     <span class="about-visual-eyebrow">Built for the finished job</span>
-                    <h3>Trade-grade stock.<br>Straightforward service.</h3>
+                    <h3>Quality products.<br>Dependable supply.</h3>
                     <div class="about-stats">
                         <div><strong><?= (int) $stats['departments'] ?></strong><span>Core departments</span></div>
                         <div><strong><?= (int) $stats['product_lines'] ?>+</strong><span>Product lines in stock</span></div>
@@ -47,9 +48,32 @@ $threshold = (float) setting('free_shipping_threshold', 15000);
                     </div>
                 </div>
                 <div class="about-visual-float">
-                    <span class="about-float-icon"><?= icon('truck', 'icon-sm') ?></span>
-                    <div><strong>Nationwide dispatch</strong><span>Delivered to site or branch</span></div>
+                    <span class="about-float-icon"><?= icon('pin', 'icon-sm') ?></span>
+                    <div><strong>Based in Nairobi</strong><span><?= e($storeAddress !== '' ? $storeAddress : 'Serving customers across Kenya') ?></span></div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section mission-section">
+    <div class="container">
+        <div class="section-head section-head-center">
+            <div>
+                <span class="eyebrow"><span class="eyebrow-dot"></span> Our purpose</span>
+                <h2>Why we do what we do.</h2>
+            </div>
+        </div>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <span class="mission-icon"><?= icon('target') ?></span>
+                <h3>Our mission</h3>
+                <p>To make high quality, competitively priced fasteners, fixings, fittings and accessories readily available to Kenya’s construction and interiors trade — backed by responsive service that keeps every project moving.</p>
+            </div>
+            <div class="mission-card">
+                <span class="mission-icon"><?= icon('sparkle') ?></span>
+                <h3>Our vision</h3>
+                <p>To be the first-choice supply partner for hardware retailers, project contractors and developers across the region — recognised for dependable products, honest pricing and a construction journey re-imagined.</p>
             </div>
         </div>
     </div>
@@ -60,29 +84,24 @@ $threshold = (float) setting('free_shipping_threshold', 15000);
         <div class="section-head section-head-center">
             <div>
                 <span class="eyebrow"><span class="eyebrow-dot"></span> What we stand for</span>
-                <h2>Four things we refuse to compromise on.</h2>
+                <h2>Three values we refuse to compromise on.</h2>
             </div>
         </div>
-        <div class="values-grid">
+        <div class="values-grid values-grid-3">
             <div class="value-card">
                 <span class="value-icon"><?= icon('shield') ?></span>
-                <h3>Stock we can stand behind</h3>
-                <p>We choose lines for finish, fit and durability — then check them before they reach your site. If a batch isn’t right, it doesn’t go out.</p>
+                <h3>Integrity</h3>
+                <p>We do what we say we will do. Honest product descriptions, clear pricing and straight answers about stock, lead times and what is possible — before you commit.</p>
             </div>
             <div class="value-card">
-                <span class="value-icon"><?= icon('tag') ?></span>
-                <h3>Importer pricing</h3>
-                <p>Buying direct in volume means fewer margins stacked on top of each other. You get trade-grade quality at a price that works for your project.</p>
+                <span class="value-icon"><?= icon('check-circle') ?></span>
+                <h3>Responsibility</h3>
+                <p>We take ownership of every order from source to site. Stock is checked before dispatch, quantities are verified, and we stay reachable until your delivery arrives.</p>
             </div>
             <div class="value-card">
-                <span class="value-icon"><?= icon('truck') ?></span>
-                <h3>Delivery you can plan around</h3>
-                <p>Clear flat-rate delivery, free over <?= e(money($threshold)) ?>, and honest timelines. We tell you what is possible before you commit.</p>
-            </div>
-            <div class="value-card">
-                <span class="value-icon"><?= icon('headset') ?></span>
-                <h3>People who pick up</h3>
-                <p>Questions about sizes, threads, quantities or matching an existing fitting? Talk to a real person who knows the catalogue.</p>
+                <span class="value-icon"><?= icon('sparkle') ?></span>
+                <h3>Innovation</h3>
+                <p>We keep improving how hardware is sourced, presented and delivered — adding the right products, making ordering simple and helping our customers work smarter.</p>
             </div>
         </div>
     </div>
@@ -99,19 +118,19 @@ $threshold = (float) setting('free_shipping_threshold', 15000);
             <div class="process-steps">
                 <div class="process-step">
                     <span class="process-num">01</span>
-                    <div><strong>Source</strong><p>We work with manufacturers who can meet consistent specifications at volume.</p></div>
+                    <div><strong>Source</strong><p>We work with manufacturers who can meet consistent specifications at volume, bringing leading fastener, fixing and fitting brands to Kenya.</p></div>
                 </div>
                 <div class="process-step">
                     <span class="process-num">02</span>
-                    <div><strong>Inspect &amp; receive</strong><p>Incoming stock is checked for finish, dimensions and completeness before it goes on the shelf.</p></div>
+                    <div><strong>Inspect &amp; receive</strong><p>Incoming stock is checked for finish, dimensions and completeness before it goes onto our shelves in Nairobi.</p></div>
                 </div>
                 <div class="process-step">
                     <span class="process-num">03</span>
-                    <div><strong>Pick &amp; pack</strong><p>Orders are picked against your list, quantities checked and items packed for transit.</p></div>
+                    <div><strong>Pick &amp; pack</strong><p>Orders are picked against your list, quantities checked and items packed for transit whether you need a single box or a project supply.</p></div>
                 </div>
                 <div class="process-step">
                     <span class="process-num">04</span>
-                    <div><strong>Deliver or collect</strong><p>We dispatch to your site, office or preferred branch and stay reachable until it arrives.</p></div>
+                    <div><strong>Deliver or collect</strong><p>We dispatch to your site, office or preferred branch nationwide — and stay reachable until it arrives.</p></div>
                 </div>
             </div>
         </div>
