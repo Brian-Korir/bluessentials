@@ -1,6 +1,6 @@
 <?php
 /**
- * BluEssentials Hardware — front controller.
+ * Blue Essentials Ltd — front controller.
  * All storefront and admin requests are routed through this file.
  */
 
@@ -38,7 +38,7 @@ $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 try {
     $router->dispatch($method, $path);
 } catch (Throwable $e) {
-    error_log('[BluEssentials] ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    error_log('[Blue Essentials] ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
 
     if (!headers_sent()) {
         http_response_code(500);

@@ -1,4 +1,4 @@
-/* BluEssentials Hardware — storefront & admin interactions (vanilla JS) */
+/* Blue Essentials Ltd - storefront & admin interactions (vanilla JS) */
 (function () {
     'use strict';
 
