@@ -192,6 +192,7 @@ class CheckoutController
         }
 
         Cart::clear();
+        unset($_SESSION['_cart_undo']);
         if (!isset($_SESSION['my_orders']) || !is_array($_SESSION['my_orders'])) {
             $_SESSION['my_orders'] = [];
         }

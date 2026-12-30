@@ -35,7 +35,7 @@ class AdminCategoryController
 
         $stmt = db()->prepare('INSERT INTO categories (parent_id, name, slug, description, icon) VALUES (?, ?, ?, ?, ?)');
         $stmt->execute([$data['parent_id'], $data['name'], $data['slug'], $data['description'], $data['icon']]);
-        flash('success', 'Category "' . $data['name'] . '" was created.', 'toast', [
+        flash('success', 'Category “' . $data['name'] . '” was created.', 'toast', [
             'label' => 'View in store',
             'url' => url('/shop?category=' . rawurlencode($data['slug'])),
             'target' => '_blank',
