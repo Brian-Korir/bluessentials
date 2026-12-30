@@ -3,6 +3,7 @@
 $discount = discount_percent($product['price'], $product['compare_at_price']);
 $stock = (int) $product['stock'];
 $inStock = $stock > 0;
+$unitsSold = (int) ($product['units_sold'] ?? 0);
 $cardReturn = isset($cardReturnTo) ? $cardReturnTo : '/shop';
 $productUrl = url('/product/' . $product['slug']);
 ?>
@@ -29,6 +30,13 @@ $productUrl = url('/product/' . $product['slug']);
 
         <h3 class="product-card-title"><a href="<?= e($productUrl) ?>"><?= e($product['name']) ?></a></h3>
         <p class="product-card-desc"><?= e($product['short_description']) ?></p>
+
+        <div class="product-stats product-card-stats">
+            <span class="product-stat<?= $inStock ? '' : ' is-out' ?>">
+                <span class="product-stat-dot"></span>Available: <strong><?= $stock ?></strong>
+            </span>
+            <span class="product-stat">Units sold: <strong><?= $unitsSold ?></strong></span>
+        </div>
 
         <div class="product-card-foot">
             <div class="price-block">

@@ -1,5 +1,5 @@
 <?php
-$storeName = (string) setting('store_name', 'BluEssentials Hardware');
+$storeName = (string) setting('store_name', 'Blue Essentials Ltd');
 $admin = admin_user();
 $section = $adminSection ?? '';
 $pageTitle = $pageTitle ?? 'Admin';
@@ -14,9 +14,11 @@ try {
 } catch (Throwable $e) {
     $pendingCount = 0;
 }
+$unreadMessages = unread_message_count();
 $adminNav = [
     ['key' => 'dashboard', 'label' => 'Dashboard', 'href' => url('/admin'), 'icon' => 'dashboard', 'group' => 'Overview'],
     ['key' => 'orders', 'label' => 'Orders', 'href' => url('/admin/orders'), 'icon' => 'orders', 'group' => 'Overview', 'badge' => $pendingCount],
+    ['key' => 'messages', 'label' => 'Messages', 'href' => url('/admin/messages'), 'icon' => 'inbox', 'group' => 'Overview', 'badge' => $unreadMessages],
     ['key' => 'products', 'label' => 'Products', 'href' => url('/admin/products'), 'icon' => 'package', 'group' => 'Catalogue'],
     ['key' => 'categories', 'label' => 'Categories', 'href' => url('/admin/categories'), 'icon' => 'grid', 'group' => 'Catalogue'],
     ['key' => 'settings', 'label' => 'Store settings', 'href' => url('/admin/settings'), 'icon' => 'settings', 'group' => 'Store'],

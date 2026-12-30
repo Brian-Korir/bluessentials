@@ -1,5 +1,5 @@
 <?php
-$storeName = (string) setting('store_name', 'BluEssentials Hardware');
+$storeName = (string) setting('store_name', 'Blue Essentials Ltd');
 $pageTitle = $pageTitle ?? null;
 $metaDescription = $metaDescription ?? (string) setting('store_tagline', '');
 $bodyClass = $bodyClass ?? '';

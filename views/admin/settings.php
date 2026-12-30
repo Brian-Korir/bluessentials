@@ -44,13 +44,20 @@ $errMsg = function (string $key) use ($errors): string {
                     <?= $errMsg('store_email') ?>
                 </div>
                 <div class="field<?= e($errClass('store_phone')) ?>">
-                    <label for="store_phone">Phone number</label>
-                    <input type="text" id="store_phone" name="store_phone" value="<?= e($values['store_phone']) ?>" maxlength="60" placeholder="+254 700 000 000">
+                    <label for="store_phone">Sales phone number</label>
+                    <input type="text" id="store_phone" name="store_phone" value="<?= e($values['store_phone']) ?>" maxlength="60" placeholder="+254 712 000 000">
+                    <p class="field-hint">Shown in the header, footer and product pages as the main sales line.</p>
                     <?= $errMsg('store_phone') ?>
+                </div>
+                <div class="field<?= e($errClass('store_phone_alt')) ?>">
+                    <label for="store_phone_alt">Enquiries phone number</label>
+                    <input type="text" id="store_phone_alt" name="store_phone_alt" value="<?= e($values['store_phone_alt']) ?>" maxlength="60" placeholder="+254 741 000 000">
+                    <p class="field-hint">Secondary line shown on the contact and about pages.</p>
+                    <?= $errMsg('store_phone_alt') ?>
                 </div>
                 <div class="field<?= e($errClass('store_whatsapp')) ?>">
                     <label for="store_whatsapp">WhatsApp number</label>
-                    <input type="text" id="store_whatsapp" name="store_whatsapp" value="<?= e($values['store_whatsapp']) ?>" maxlength="20" placeholder="254700000000" inputmode="numeric">
+                    <input type="text" id="store_whatsapp" name="store_whatsapp" value="<?= e($values['store_whatsapp']) ?>" maxlength="20" placeholder="254712345678" inputmode="numeric">
                     <p class="field-hint">Digits only, including country code — used for wa.me links.</p>
                     <?= $errMsg('store_whatsapp') ?>
                 </div>
@@ -122,7 +129,7 @@ $errMsg = function (string $key) use ($errors): string {
             <div class="form-grid">
                 <div class="field<?= e($errClass('hero_eyebrow')) ?>">
                     <label for="hero_eyebrow">Hero eyebrow</label>
-                    <input type="text" id="hero_eyebrow" name="hero_eyebrow" value="<?= e($values['hero_eyebrow']) ?>" maxlength="120" placeholder="Your trade hardware partner">
+                    <input type="text" id="hero_eyebrow" name="hero_eyebrow" value="<?= e($values['hero_eyebrow']) ?>" maxlength="120" placeholder="Construction journey re-imagined">
                     <?= $errMsg('hero_eyebrow') ?>
                 </div>
                 <div class="field<?= e($errClass('hero_title')) ?>">
@@ -181,7 +188,7 @@ $errMsg = function (string $key) use ($errors): string {
             </div>
             <div class="inline-alert inline-alert-info">
                 <?= icon('info', 'icon-sm') ?>
-                <p>Update these details before accepting bank-transfer orders — the seeded account number is a placeholder.</p>
+                <p>Update these details before accepting bank-transfer orders — the seeded Equity Bank account number (<code>0000 0000 0000 00</code>) is a placeholder, not a live account.</p>
             </div>
         </div>
     </div>

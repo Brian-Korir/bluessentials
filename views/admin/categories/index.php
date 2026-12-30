@@ -1,10 +1,20 @@
 <?php
 /** @var array $categories */
+/** @var array $parentOptions */
 /** @var array $icons */
+$topCount = 0;
+$childCount = 0;
+foreach ($categories as $cat) {
+    if ($cat['parent_id'] === null) {
+        $topCount++;
+    } else {
+        $childCount++;
+    }
+}
 ?>
 
 <div class="admin-page-head">
-    <p class="admin-page-count"><strong><?= count($categories) ?></strong> categor<?= count($categories) === 1 ? 'y' : 'ies' ?> organising your catalogue.</p>
+    <p class="admin-page-count"><strong><?= count($categories) ?></strong> categor<?= count($categories) === 1 ? 'y' : 'ies' ?> organising your catalogue — <?= (int) $topCount ?> top-level department<?= $topCount === 1 ? '' : 's' ?> and <?= (int) $childCount ?> sub-categor<?= $childCount === 1 ? 'y' : 'ies' ?>.</p>
 </div>
 
 <div class="admin-cols admin-cols-categories">
@@ -12,7 +22,7 @@
         <div class="panel-head">
             <div>
                 <h2>Add a category</h2>
-                <p>Departments group products in the storefront navigation and shop filters.</p>
+                <p>Top-level departments appear in the main navigation. Sub-categories sit under one department (one level deep).</p>
             </div>
         </div>
         <form method="post" action="<?= e(url('/admin/categories')) ?>" class="admin-form">
@@ -20,7 +30,17 @@
             <div class="form-grid">
                 <div class="field">
                     <label for="catName">Category name <span class="req">*</span></label>
-                    <input type="text" id="catName" name="name" maxlength="100" placeholder="e.g. Roofing &amp; Gutters" required>
+                    <input type="text" id="catName" name="name" maxlength="100" placeholder="e.g. Gypsum Screws" required>
+                </div>
+                <div class="field">
+                    <label for="catParent">Parent department</label>
+                    <select id="catParent" name="parent_id">
+                        <option value="">None — top-level department</option>
+                        <?php foreach ($parentOptions as $parent): ?>
+                            <option value="<?= (int) $parent['id'] ?>"><?= e($parent['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="field-hint">Choose a department to make this a sub-category of it.</p>
                 </div>
                 <div class="field">
                     <label for="catSlug">URL slug <span class="optional">(optional)</span></label>
@@ -48,7 +68,7 @@
         <div class="panel-head">
             <div>
                 <h2>All categories</h2>
-                <p>Categories with products cannot be deleted until those products are moved.</p>
+                <p>Categories with products or sub-categories cannot be deleted until those are moved or removed. Sub-categories can only be nested one level deep.</p>
             </div>
         </div>
 
@@ -57,6 +77,7 @@
                 <thead>
                     <tr>
                         <th>Category</th>
+                        <th>Parent</th>
                         <th>Slug</th>
                         <th>Products</th>
                         <th class="th-actions">Actions</th>
@@ -64,9 +85,12 @@
                 </thead>
                 <tbody>
                     <?php foreach ($categories as $cat): ?>
-                        <tr>
+                        <?php $isChild = $cat['parent_id'] !== null; ?>
+                        <?php $blocked = (int) $cat['product_count'] > 0 || (int) $cat['child_count'] > 0; ?>
+                        <tr class="<?= $isChild ? 'category-row-child' : 'category-row-parent' ?>">
                             <td>
-                                <div class="table-product">
+                                <div class="table-product<?= $isChild ? ' category-tree-child' : '' ?>">
+                                    <?php if ($isChild): ?><span class="category-tree-branch" aria-hidden="true"><?= icon('chevron-right', 'icon-xs') ?></span><?php endif; ?>
                                     <span class="table-icon-box"><?= icon((string) $cat['icon']) ?></span>
                                     <div>
                                         <div class="table-main"><?= e($cat['name']) ?></div>
@@ -74,17 +98,25 @@
                                     </div>
                                 </div>
                             </td>
+                            <td>
+                                <?php if ($isChild): ?>
+                                    <span class="category-parent-tag"><?= e($cat['parent_name']) ?></span>
+                                <?php else: ?>
+                                    <span class="table-sub">Top-level</span>
+                                <?php endif; ?>
+                            </td>
                             <td><code class="table-code"><?= e($cat['slug']) ?></code></td>
                             <td><span class="count-pill"><?= (int) $cat['product_count'] ?></span></td>
                             <td class="table-actions">
                                 <a class="icon-btn icon-btn-sm" href="<?= e(url('/admin/categories/' . (int) $cat['id'] . '/edit')) ?>" aria-label="Edit <?= e($cat['name']) ?>" title="Edit category"><?= icon('edit', 'icon-sm') ?></a>
-                                <?php if ((int) $cat['product_count'] === 0): ?>
+                                <?php if (!$blocked): ?>
                                     <form method="post" action="<?= e(url('/admin/categories/' . (int) $cat['id'] . '/delete')) ?>" data-confirm="Delete the “<?= e($cat['name']) ?>” category?">
                                         <?= csrf_field() ?>
                                         <button type="submit" class="icon-btn icon-btn-sm icon-btn-danger" aria-label="Delete <?= e($cat['name']) ?>" title="Delete category"><?= icon('trash', 'icon-sm') ?></button>
                                     </form>
                                 <?php else: ?>
-                                    <button type="button" class="icon-btn icon-btn-sm" disabled title="Move or delete its products first" aria-label="Category has products and cannot be deleted"><?= icon('trash', 'icon-sm') ?></button>
+                                    <?php $reason = (int) $cat['child_count'] > 0 ? 'Move or delete its sub-categories first' : 'Move or delete its products first'; ?>
+                                    <button type="button" class="icon-btn icon-btn-sm" disabled title="<?= e($reason) ?>" aria-label="Category cannot be deleted: <?= e($reason) ?>"><?= icon('trash', 'icon-sm') ?></button>
                                 <?php endif; ?>
                             </td>
                         </tr>

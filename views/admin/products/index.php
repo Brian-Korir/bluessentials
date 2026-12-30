@@ -36,7 +36,7 @@ $hasFilters = ($filters['q'] !== '' || $filters['category'] > 0 || $filters['sta
             <select id="filterCategory" name="category">
                 <option value="">All categories</option>
                 <?php foreach ($categories as $cat): ?>
-                    <option value="<?= (int) $cat['id'] ?>" <?= (int) $filters['category'] === (int) $cat['id'] ? 'selected' : '' ?>><?= e($cat['name']) ?></option>
+                    <option value="<?= (int) $cat['id'] ?>" <?= (int) $filters['category'] === (int) $cat['id'] ? 'selected' : '' ?>><?= $cat['depth'] > 0 ? '— ' : '' ?><?= e($cat['label']) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
@@ -106,6 +106,7 @@ $hasFilters = ($filters['q'] !== '' || $filters['category'] > 0 || $filters['sta
                             </td>
                             <td>
                                 <span class="status-badge stock-badge-<?= e($state['key']) ?>"><?= (int) $item['stock'] ?> · <?= e($state['label']) ?></span>
+                                <div class="table-sub"><?= (int) $item['units_sold'] ?> sold</div>
                             </td>
                             <td>
                                 <?php if ((int) $item['is_active'] === 1): ?>

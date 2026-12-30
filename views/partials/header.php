@@ -1,5 +1,5 @@
 <?php
-$storeName = (string) setting('store_name', 'BluEssentials Hardware');
+$storeName = (string) setting('store_name', 'Blue Essentials Ltd');
 $phone = (string) setting('store_phone', '');
 $announcement = (string) setting('announcement', '');
 $navCategories = nav_categories();
@@ -15,6 +15,7 @@ $isHome = ($relPath === '/');
 $isShop = ($relPath === '/shop' || strpos($relPath, '/product/') === 0);
 $isAbout = ($relPath === '/about');
 $isContact = ($relPath === '/contact');
+$isFaq = ($relPath === '/faq');
 $isCartPage = ($relPath === '/cart' || $relPath === '/checkout');
 $telHref = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
 ?>
@@ -35,7 +36,7 @@ $telHref = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
             <img src="<?= e(asset('assets/img/logo-mark.svg')) ?>" alt="" width="42" height="42" class="brand-mark">
             <span class="brand-text">
                 <strong><?= e($storeName) ?></strong>
-                <small>Hardware &amp; building supplies</small>
+                <small>Fasteners · Fixings · Fittings</small>
             </span>
         </a>
 
@@ -46,25 +47,35 @@ $telHref = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
                 <a class="nav-link<?= ($isShop && $relPath !== '/shop') ? ' is-active' : '' ?>" href="<?= e(url('/shop')) ?>">
                     Categories <?= icon('chevron-down', 'icon-xs') ?>
                 </a>
-                <div class="nav-dropdown">
+                <div class="nav-dropdown nav-dropdown-wide">
                     <div class="nav-dropdown-head">
                         <span>Shop by department</span>
                         <a href="<?= e(url('/shop')) ?>">View all <?= icon('arrow-right', 'icon-xs') ?></a>
                     </div>
                     <div class="nav-dropdown-grid">
                         <?php foreach ($navCategories as $cat): ?>
-                            <a class="nav-dropdown-item" href="<?= e(url('/shop?category=' . urlencode($cat['slug']))) ?>">
-                                <span class="cat-icon"><?= icon((string) $cat['icon']) ?></span>
-                                <span class="nav-dropdown-item-text">
-                                    <strong><?= e($cat['name']) ?></strong>
-                                    <small><?= (int) $cat['product_count'] ?> product<?= (int) $cat['product_count'] === 1 ? '' : 's' ?></small>
-                                </span>
-                            </a>
+                            <div class="nav-dropdown-group">
+                                <a class="nav-dropdown-item" href="<?= e(url('/shop?category=' . urlencode($cat['slug']))) ?>">
+                                    <span class="cat-icon"><?= icon((string) $cat['icon']) ?></span>
+                                    <span class="nav-dropdown-item-text">
+                                        <strong><?= e($cat['name']) ?></strong>
+                                        <small><?= (int) $cat['total_count'] ?> product<?= (int) $cat['total_count'] === 1 ? '' : 's' ?></small>
+                                    </span>
+                                </a>
+                                <?php if (!empty($cat['children'])): ?>
+                                    <div class="nav-dropdown-children">
+                                        <?php foreach ($cat['children'] as $child): ?>
+                                            <a href="<?= e(url('/shop?category=' . urlencode($child['slug']))) ?>"><?= e($child['name']) ?></a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 </div>
             </div>
             <a class="nav-link<?= $isAbout ? ' is-active' : '' ?>" href="<?= e(url('/about')) ?>">About</a>
+            <a class="nav-link<?= $isFaq ? ' is-active' : '' ?>" href="<?= e(url('/faq')) ?>">FAQ</a>
             <a class="nav-link<?= $isContact ? ' is-active' : '' ?>" href="<?= e(url('/contact')) ?>">Contact</a>
         </nav>
 
@@ -88,7 +99,7 @@ $telHref = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
         <div class="container search-drawer-inner">
             <form class="search-form-lg" action="<?= e(url('/shop')) ?>" method="get" role="search">
                 <?= icon('search') ?>
-                <input type="search" name="q" placeholder="Search hinges, pipes, taps, tiles…" aria-label="Search products" autocomplete="off" data-search-input>
+                <input type="search" name="q" placeholder="Search screws, hinges, locks, pipes…" aria-label="Search products" autocomplete="off" data-search-input>
                 <button type="submit" class="btn btn-primary btn-sm">Search</button>
             </form>
             <button type="button" class="icon-btn" data-search-close aria-label="Close search"><?= icon('close') ?></button>
@@ -108,6 +119,7 @@ $telHref = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
             <a class="<?= $isHome ? 'is-active' : '' ?>" href="<?= e(url('/')) ?>">Home</a>
             <a class="<?= $relPath === '/shop' ? 'is-active' : '' ?>" href="<?= e(url('/shop')) ?>">Shop all products</a>
             <a class="<?= $isAbout ? 'is-active' : '' ?>" href="<?= e(url('/about')) ?>">About us</a>
+            <a class="<?= $isFaq ? 'is-active' : '' ?>" href="<?= e(url('/faq')) ?>">FAQ</a>
             <a class="<?= $isContact ? 'is-active' : '' ?>" href="<?= e(url('/contact')) ?>">Contact us</a>
         </nav>
 
@@ -115,11 +127,20 @@ $telHref = 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
             <span class="mobile-nav-label">Shop by department</span>
             <div class="mobile-cats">
                 <?php foreach ($navCategories as $cat): ?>
-                    <a href="<?= e(url('/shop?category=' . urlencode($cat['slug']))) ?>">
-                        <span class="cat-icon"><?= icon((string) $cat['icon']) ?></span>
-                        <span><?= e($cat['name']) ?></span>
-                        <small><?= (int) $cat['product_count'] ?></small>
-                    </a>
+                    <div class="mobile-cat-group">
+                        <a class="mobile-cat-parent" href="<?= e(url('/shop?category=' . urlencode($cat['slug']))) ?>">
+                            <span class="cat-icon"><?= icon((string) $cat['icon']) ?></span>
+                            <span><?= e($cat['name']) ?></span>
+                            <small><?= (int) $cat['total_count'] ?></small>
+                        </a>
+                        <?php if (!empty($cat['children'])): ?>
+                            <div class="mobile-subcats">
+                                <?php foreach ($cat['children'] as $child): ?>
+                                    <a href="<?= e(url('/shop?category=' . urlencode($child['slug']))) ?>"><?= e($child['name']) ?></a>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
                 <?php endforeach; ?>
             </div>
         </div>

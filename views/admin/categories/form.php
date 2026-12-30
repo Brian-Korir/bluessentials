@@ -1,8 +1,12 @@
 <?php
 /** @var array $category */
+/** @var array $parentOptions */
+/** @var bool $hasChildren */
 /** @var array $icons */
 /** @var array $errors */
 /** @var string $formAction */
+$selectedParent = isset($category['parent_id']) && $category['parent_id'] !== null ? (int) $category['parent_id'] : 0;
+$parentError = $errors['parent_id'] ?? '';
 ?>
 
 <div class="admin-page-head">
@@ -31,6 +35,25 @@
                 <label for="catName">Category name <span class="req">*</span></label>
                 <input type="text" id="catName" name="name" value="<?= e($category['name']) ?>" maxlength="100" required>
                 <?php if (isset($errors['name'])): ?><p class="field-error"><?= icon('alert', 'icon-xs') ?> <?= e($errors['name']) ?></p><?php endif; ?>
+            </div>
+            <div class="field<?= $parentError !== '' ? ' has-error' : '' ?>">
+                <label for="catParent">Parent department</label>
+                <?php if ($hasChildren): ?>
+                    <select id="catParent" name="parent_id" disabled>
+                        <option value="">None — top-level department</option>
+                    </select>
+                    <input type="hidden" name="parent_id" value="">
+                    <p class="field-hint">This category has sub-categories, so it must stay a top-level department.</p>
+                <?php else: ?>
+                    <select id="catParent" name="parent_id">
+                        <option value="">None — top-level department</option>
+                        <?php foreach ($parentOptions as $parent): ?>
+                            <option value="<?= (int) $parent['id'] ?>" <?= $selectedParent === (int) $parent['id'] ? 'selected' : '' ?>><?= e($parent['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="field-hint">Choose a department to make this a sub-category of it. Sub-categories sit one level deep.</p>
+                <?php endif; ?>
+                <?php if ($parentError !== ''): ?><p class="field-error"><?= icon('alert', 'icon-xs') ?> <?= e($parentError) ?></p><?php endif; ?>
             </div>
             <div class="field">
                 <label for="catSlug">URL slug</label>

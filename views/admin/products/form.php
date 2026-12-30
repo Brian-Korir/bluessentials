@@ -51,7 +51,7 @@ $errMsg = function (string $key) use ($errors): string {
                         <select id="category_id" name="category_id" required>
                             <option value="">Choose a category…</option>
                             <?php foreach ($categories as $cat): ?>
-                                <option value="<?= (int) $cat['id'] ?>" <?= (string) $input['category_id'] === (string) $cat['id'] ? 'selected' : '' ?>><?= e($cat['name']) ?></option>
+                                <option value="<?= (int) $cat['id'] ?>" <?= (string) $input['category_id'] === (string) $cat['id'] ? 'selected' : '' ?>><?= $cat['depth'] > 0 ? '— ' : '' ?><?= e($cat['label']) ?></option>
                             <?php endforeach; ?>
                         </select>
                         <?= $errMsg('category_id') ?>
@@ -59,7 +59,7 @@ $errMsg = function (string $key) use ($errors): string {
 
                     <div class="field<?= e($errClass('sku')) ?>">
                         <label for="sku">SKU <span class="req">*</span></label>
-                        <input type="text" id="sku" name="sku" value="<?= e($input['sku']) ?>" maxlength="60" placeholder="e.g. BE-DH-005" required>
+                        <input type="text" id="sku" name="sku" value="<?= e($input['sku']) ?>" maxlength="60" placeholder="e.g. BE-DA-001" required>
                         <p class="field-hint">A unique code for this product. Shown on invoices and product pages.</p>
                         <?= $errMsg('sku') ?>
                     </div>
@@ -129,6 +129,13 @@ $errMsg = function (string $key) use ($errors): string {
                         <input type="number" id="stock" name="stock" value="<?= e($input['stock']) ?>" min="0" step="1" inputmode="numeric" placeholder="0" required>
                         <p class="field-hint">Use 0 to show the product as out of stock.</p>
                         <?= $errMsg('stock') ?>
+                    </div>
+
+                    <div class="field<?= e($errClass('units_sold')) ?>">
+                        <label for="units_sold">Units sold</label>
+                        <input type="number" id="units_sold" name="units_sold" value="<?= e($input['units_sold']) ?>" min="0" step="1" inputmode="numeric" placeholder="0">
+                        <p class="field-hint">Shown on the storefront as “Units sold”. Increases automatically with each new order.</p>
+                        <?= $errMsg('units_sold') ?>
                     </div>
 
                     <div class="field<?= e($errClass('unit')) ?>">

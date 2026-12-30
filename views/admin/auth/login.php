@@ -1,6 +1,6 @@
 <?php
 /** @var int $lockedSeconds */
-$storeName = (string) setting('store_name', 'BluEssentials Hardware');
+$storeName = (string) setting('store_name', 'Blue Essentials Ltd');
 $flashes = take_flashes();
 ?>
 <div class="auth-shell">
@@ -13,7 +13,7 @@ $flashes = take_flashes();
             <img src="<?= e(asset('assets/img/logo-mark.svg')) ?>" alt="" width="44" height="44" class="brand-mark">
             <span class="brand-text">
                 <strong><?= e($storeName) ?></strong>
-                <small>Hardware &amp; building supplies</small>
+                <small>Fasteners, fixings, fittings &amp; accessories</small>
             </span>
         </a>
 
@@ -47,7 +47,7 @@ $flashes = take_flashes();
                 <img src="<?= e(asset('assets/img/logo-mark.svg')) ?>" alt="" width="40" height="40" class="brand-mark">
                 <span class="brand-text">
                     <strong><?= e($storeName) ?></strong>
-                    <small>Hardware &amp; building supplies</small>
+                    <small>Fasteners, fixings, fittings &amp; accessories</small>
                 </span>
             </a>
 
@@ -76,7 +76,7 @@ $flashes = take_flashes();
                     <label for="loginEmail">Email address</label>
                     <div class="input-with-icon">
                         <?= icon('mail', 'icon-sm') ?>
-                        <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="you@bluessentials.co.ke" required autofocus>
+                        <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="you@blueessentials.co.ke" required autofocus>
                     </div>
                 </div>
                 <div class="field">
@@ -95,7 +95,7 @@ $flashes = take_flashes();
                     <span class="auth-demo-icon"><?= icon('info', 'icon-sm') ?></span>
                     <div>
                         <strong>Demo access</strong>
-                        <p>Email: <code>admin@bluessentials.test</code><br>Password: <code>Admin@1234</code></p>
+                        <p>Email: <code>admin@blueessentials.co.ke</code><br>Password: <code>Admin@1234</code></p>
                     </div>
                 </div>
             <?php endif; ?>
