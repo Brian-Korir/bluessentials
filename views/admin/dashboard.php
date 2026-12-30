@@ -6,11 +6,13 @@
 /** @var array $lowStock */
 /** @var int $lowStockCount */
 /** @var array $recentOrders */
+/** @var array $recentMessages */
 /** @var array $topSellers */
 /** @var int $threshold */
 $totalOrders = (int) $orderStats['total_orders'];
 $pendingOrders = (int) $orderStats['pending_orders'];
 $deliveredOrders = (int) $orderStats['delivered_orders'];
+$unreadMessages = unread_message_count();
 ?>
 
 <div class="admin-quickbar">
@@ -160,6 +162,38 @@ $deliveredOrders = (int) $orderStats['delivered_orders'];
     </div>
 
     <div class="admin-stack">
+        <div class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Contact messages</h2>
+                    <p><?= $unreadMessages > 0 ? $unreadMessages . ' unread enquiry' . ($unreadMessages === 1 ? '' : 's') . ' needing a reply.' : 'Latest enquiries from the contact form.' ?></p>
+                </div>
+                <a class="link-arrow" href="<?= e(url('/admin/messages')) ?>">View inbox <?= icon('arrow-right', 'icon-xs') ?></a>
+            </div>
+            <?php if (empty($recentMessages)): ?>
+                <div class="admin-empty admin-empty-sm">
+                    <span class="admin-empty-icon"><?= icon('inbox') ?></span>
+                    <h3>No messages yet</h3>
+                    <p>Enquiries sent through the storefront contact form will land here.</p>
+                </div>
+            <?php else: ?>
+                <ul class="low-stock-list">
+                    <?php foreach ($recentMessages as $msg): ?>
+                        <?php $isUnread = (int) $msg['is_read'] === 0; $initial = strtoupper(substr(trim((string) $msg['name']), 0, 1)); ?>
+                        <li>
+                            <span class="msg-avatar<?= $isUnread ? ' is-unread' : '' ?>" aria-hidden="true"><?= e($initial !== '' ? $initial : '?') ?></span>
+                            <div class="low-stock-info">
+                                <strong><?= e($msg['subject'] !== '' ? $msg['subject'] : 'General enquiry') ?></strong>
+                                <small><?= e($msg['name']) ?> · <?= e(format_date($msg['created_at'], 'd M Y')) ?></small>
+                            </div>
+                            <?php if ($isUnread): ?><span class="status-badge msg-badge-unread">New</span><?php endif; ?>
+                            <a class="icon-btn icon-btn-sm" href="<?= e(url('/admin/messages/' . (int) $msg['id'])) ?>" aria-label="Read message from <?= e($msg['name']) ?>" title="Read message"><?= icon('eye', 'icon-sm') ?></a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+
         <div class="panel">
             <div class="panel-head">
                 <div>

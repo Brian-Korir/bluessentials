@@ -191,7 +191,7 @@ $tabLinks = [
 
         <div class="showcase-tabs" data-tabs>
             <div class="tab-list showcase-tab-list" role="tablist" aria-label="Product showcase">
-                <?php $tabIndex = 0; foreach ($showcaseTabs as $tabKey => $tab): ?>
+                <?php foreach ($showcaseTabs as $tabKey => $tab): ?>
                     <button type="button"
                             class="tab-btn showcase-tab-btn<?= $tabKey === $firstTabKey ? ' is-active' : '' ?>"
                             id="showcase-tab-<?= e($tabKey) ?>"

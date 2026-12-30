@@ -73,12 +73,11 @@ foreach ($categories as $cat) {
         </div>
 
         <div class="table-wrap">
-            <table class="admin-table">
+            <table class="admin-table admin-table-categories">
                 <thead>
                     <tr>
                         <th>Category</th>
                         <th>Parent</th>
-                        <th>Slug</th>
                         <th>Products</th>
                         <th class="th-actions">Actions</th>
                     </tr>
@@ -95,6 +94,7 @@ foreach ($categories as $cat) {
                                     <div>
                                         <div class="table-main"><?= e($cat['name']) ?></div>
                                         <div class="table-sub"><?= e($cat['description'] ?: 'No description yet.') ?></div>
+                                        <div class="category-slug-line"><code class="table-code">/<?= e($cat['slug']) ?></code></div>
                                     </div>
                                 </div>
                             </td>
@@ -105,7 +105,6 @@ foreach ($categories as $cat) {
                                     <span class="table-sub">Top-level</span>
                                 <?php endif; ?>
                             </td>
-                            <td><code class="table-code"><?= e($cat['slug']) ?></code></td>
                             <td><span class="count-pill"><?= (int) $cat['product_count'] ?></span></td>
                             <td class="table-actions">
                                 <a class="icon-btn icon-btn-sm" href="<?= e(url('/admin/categories/' . (int) $cat['id'] . '/edit')) ?>" aria-label="Edit <?= e($cat['name']) ?>" title="Edit category"><?= icon('edit', 'icon-sm') ?></a>
