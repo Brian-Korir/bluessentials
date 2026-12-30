@@ -19,9 +19,9 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
   <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
-  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0a1e37" opacity=".09"/>
 
-  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+  <g stroke="#0a1e37" stroke-width="14" stroke-linejoin="round">
     <!-- wall plate -->
     <rect x="170" y="160" width="118" height="260" rx="26" fill="url(#plate)"/>
     <circle cx="229" cy="212" r="19" fill="#e7eef8" stroke-width="9"/>
@@ -31,13 +31,13 @@
     <!-- swivel post -->
     <circle cx="380" cy="289" r="38" fill="url(#chrome)"/>
     <!-- ring -->
-    <circle cx="496" cy="392" r="178" fill="none" stroke="#0b1f3a" stroke-width="54"/>
+    <circle cx="496" cy="392" r="178" fill="none" stroke="#0a1e37" stroke-width="54"/>
     <circle cx="496" cy="392" r="178" fill="none" stroke="url(#chrome)" stroke-width="28"/>
   </g>
   <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".8">
     <path d="M338 352a176 176 0 0 1 130-122"/>
   </g>
 
-  <rect x="574" y="614" width="150" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
-  <text x="649" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">SS 304</text>
+  <rect x="574" y="614" width="150" height="52" rx="26" fill="#ff7a1a" stroke="#0a1e37" stroke-width="10"/>
+  <text x="649" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0a1e37">SS 304</text>
 </svg>

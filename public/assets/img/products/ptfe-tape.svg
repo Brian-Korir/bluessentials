@@ -12,28 +12,28 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="140" r="190" fill="#ffffff" opacity=".45"/>
   <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".35"/>
-  <ellipse cx="400" cy="646" rx="270" ry="34" fill="#0b1f3a" opacity=".09"/>
+  <ellipse cx="400" cy="646" rx="270" ry="34" fill="#0a1e37" opacity=".09"/>
 
   <!-- trailing tape strip -->
-  <path d="M488 480c74 22 104 96 150 142 26 26 52 40 82 44l-18 74c-52-8-94-34-130-72-48-52-84-88-148-100Z" fill="url(#tape)" stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M488 480c74 22 104 96 150 142 26 26 52 40 82 44l-18 74c-52-8-94-34-130-72-48-52-84-88-148-100Z" fill="url(#tape)" stroke="#0a1e37" stroke-width="14" stroke-linejoin="round"/>
   <path d="M560 520c40 30 70 70 118 100M540 560c36 26 62 56 100 86" fill="none" stroke="#9fb3ca" stroke-width="8" stroke-linecap="round" opacity=".7"/>
 
   <!-- roll -->
-  <circle cx="356" cy="382" r="196" fill="url(#tape)" stroke="#0b1f3a" stroke-width="15"/>
+  <circle cx="356" cy="382" r="196" fill="url(#tape)" stroke="#0a1e37" stroke-width="15"/>
   <circle cx="356" cy="382" r="160" fill="none" stroke="#9fb3ca" stroke-width="7" opacity=".7"/>
   <circle cx="356" cy="382" r="128" fill="none" stroke="#9fb3ca" stroke-width="7" opacity=".55"/>
-  <circle cx="356" cy="382" r="98" fill="#1b5bff" stroke="#0b1f3a" stroke-width="13"/>
-  <circle cx="356" cy="382" r="54" fill="#eef4ff" stroke="#0b1f3a" stroke-width="12"/>
+  <circle cx="356" cy="382" r="98" fill="#1558d6" stroke="#0a1e37" stroke-width="13"/>
+  <circle cx="356" cy="382" r="54" fill="#eef4ff" stroke="#0a1e37" stroke-width="12"/>
   <path d="M204 300a196 196 0 0 1 116-102" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".95"/>
 
   <!-- label pill -->
   <g transform="rotate(-10 356 382)">
-    <rect x="226" y="352" width="260" height="64" rx="32" fill="#0b1f3a"/>
+    <rect x="226" y="352" width="260" height="64" rx="32" fill="#0a1e37"/>
     <text x="356" y="396" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="3" fill="#ffffff">PTFE TAPE</text>
   </g>
 
   <!-- orange accent roll badge -->
-  <circle cx="620" cy="246" r="58" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="13"/>
-  <text x="620" y="254" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="26" font-weight="700" fill="#0b1f3a">12mm</text>
-  <text x="620" y="280" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="18" font-weight="800" fill="#0b1f3a">× 10m</text>
+  <circle cx="620" cy="246" r="58" fill="#ff7a1a" stroke="#0a1e37" stroke-width="13"/>
+  <text x="620" y="254" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="26" font-weight="700" fill="#0a1e37">12mm</text>
+  <text x="620" y="280" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="18" font-weight="800" fill="#0a1e37">× 10m</text>
 </svg>

@@ -18,9 +18,9 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
   <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
-  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0a1e37" opacity=".09"/>
 
-  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+  <g stroke="#0a1e37" stroke-width="14" stroke-linejoin="round">
     <!-- hinge arm -->
     <path d="M330 330h300a30 30 0 0 1 30 30v60a30 30 0 0 1-30 30H330Z" fill="url(#steel)"/>
     <!-- adjustment screw detail -->
@@ -36,10 +36,10 @@
     <circle cx="280" cy="390" r="104" fill="#e9f0f9"/>
     <circle cx="280" cy="390" r="34" fill="url(#steel)"/>
   </g>
-  <g fill="none" stroke="#0b1f3a" stroke-width="9" stroke-linecap="round" opacity=".55">
+  <g fill="none" stroke="#0a1e37" stroke-width="9" stroke-linecap="round" opacity=".55">
     <path d="M190 300a138 138 0 0 0-30 60"/>
   </g>
 
-  <rect x="574" y="614" width="166" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
-  <text x="657" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">35 MM</text>
+  <rect x="574" y="614" width="166" height="52" rx="26" fill="#ff7a1a" stroke="#0a1e37" stroke-width="10"/>
+  <text x="657" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0a1e37">35 MM</text>
 </svg>

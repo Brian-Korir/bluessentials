@@ -17,25 +17,25 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
   <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
-  <ellipse cx="400" cy="660" rx="240" ry="34" fill="#0b1f3a" opacity=".09"/>
+  <ellipse cx="400" cy="660" rx="240" ry="34" fill="#0a1e37" opacity=".09"/>
 
   <!-- elbow body -->
   <g fill="none" stroke-linejoin="round" stroke-linecap="butt">
-    <path d="M190 520H340a140 140 0 0 0 140-140V220" stroke="#0b1f3a" stroke-width="180"/>
+    <path d="M190 520H340a140 140 0 0 0 140-140V220" stroke="#0a1e37" stroke-width="180"/>
     <path d="M190 520H340a140 140 0 0 0 140-140V220" stroke="url(#pvc)" stroke-width="152"/>
     <path d="M210 484H336a104 104 0 0 0 104-104V230" stroke="#ffffff" stroke-width="12" opacity=".85"/>
   </g>
   <!-- left socket -->
-  <rect x="96" y="422" width="128" height="196" rx="28" fill="url(#blue)" stroke="#0b1f3a" stroke-width="14"/>
+  <rect x="96" y="422" width="128" height="196" rx="28" fill="url(#blue)" stroke="#0a1e37" stroke-width="14"/>
   <path d="M132 446v148M158 446v148" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".45"/>
   <!-- top socket -->
-  <rect x="372" y="82" width="196" height="128" rx="28" fill="url(#blue)" stroke="#0b1f3a" stroke-width="14"/>
+  <rect x="372" y="82" width="196" height="128" rx="28" fill="url(#blue)" stroke="#0a1e37" stroke-width="14"/>
   <path d="M398 120h144M398 146h144" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".45"/>
   <!-- end openings -->
-  <ellipse cx="100" cy="520" rx="26" ry="62" fill="#3d5574" stroke="#0b1f3a" stroke-width="12"/>
-  <ellipse cx="470" cy="86" rx="62" ry="26" fill="#3d5574" stroke="#0b1f3a" stroke-width="12"/>
+  <ellipse cx="100" cy="520" rx="26" ry="62" fill="#3d5574" stroke="#0a1e37" stroke-width="12"/>
+  <ellipse cx="470" cy="86" rx="62" ry="26" fill="#3d5574" stroke="#0a1e37" stroke-width="12"/>
 
   <!-- 90 badge -->
-  <circle cx="560" cy="560" r="70" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="13"/>
-  <text x="560" y="578" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="52" font-weight="700" fill="#0b1f3a">90°</text>
+  <circle cx="560" cy="560" r="70" fill="#ff7a1a" stroke="#0a1e37" stroke-width="13"/>
+  <text x="560" y="578" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="52" font-weight="700" fill="#0a1e37">90°</text>
 </svg>

@@ -17,30 +17,30 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="140" r="190" fill="#ffffff" opacity=".45"/>
   <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".35"/>
-  <ellipse cx="400" cy="668" rx="230" ry="32" fill="#0b1f3a" opacity=".1"/>
+  <ellipse cx="400" cy="668" rx="230" ry="32" fill="#0a1e37" opacity=".1"/>
 
   <!-- bag body -->
-  <path d="M238 232h324c26 110 34 250 14 356-6 34-28 44-64 44H288c-36 0-58-10-64-44-20-106-12-246 14-356Z" fill="url(#bag)" stroke="#0b1f3a" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M238 232h324c26 110 34 250 14 356-6 34-28 44-64 44H288c-36 0-58-10-64-44-20-106-12-246 14-356Z" fill="url(#bag)" stroke="#0a1e37" stroke-width="15" stroke-linejoin="round"/>
   <!-- side gusset highlights -->
   <path d="M266 250c-18 108-18 260 4 366" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".28"/>
-  <path d="M534 250c18 108 18 260-4 366" fill="none" stroke="#0b1f3a" stroke-width="10" stroke-linecap="round" opacity=".28"/>
+  <path d="M534 250c18 108 18 260-4 366" fill="none" stroke="#0a1e37" stroke-width="10" stroke-linecap="round" opacity=".28"/>
   <!-- top fold -->
-  <rect x="224" y="180" width="352" height="62" rx="20" fill="url(#fold)" stroke="#0b1f3a" stroke-width="14"/>
-  <path d="M262 210h276" stroke="#0b1f3a" stroke-width="8" stroke-linecap="round" opacity=".3"/>
+  <rect x="224" y="180" width="352" height="62" rx="20" fill="url(#fold)" stroke="#0a1e37" stroke-width="14"/>
+  <path d="M262 210h276" stroke="#0a1e37" stroke-width="8" stroke-linecap="round" opacity=".3"/>
   <path d="M250 250h300" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
 
   <!-- label -->
-  <rect x="274" y="306" width="252" height="232" rx="26" fill="#ffffff" stroke="#0b1f3a" stroke-width="12"/>
+  <rect x="274" y="306" width="252" height="232" rx="26" fill="#ffffff" stroke="#0a1e37" stroke-width="12"/>
   <rect x="300" y="330" width="86" height="16" rx="8" fill="#ff7a1a"/>
-  <text x="300" y="400" font-family="'Space Grotesk','Plus Jakarta Sans',Arial,sans-serif" font-size="54" font-weight="700" fill="#0b1f3a">TILE</text>
-  <text x="300" y="452" font-family="'Space Grotesk','Plus Jakarta Sans',Arial,sans-serif" font-size="46" font-weight="700" fill="#1b5bff">ADHESIVE</text>
-  <path d="M300 474h200" stroke="#0b1f3a" stroke-width="5" opacity=".2"/>
-  <text x="300" y="508" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="1.5" fill="#0b1f3a">GREY · CEMENT BASED</text>
+  <text x="300" y="400" font-family="'Space Grotesk','Plus Jakarta Sans',Arial,sans-serif" font-size="54" font-weight="700" fill="#0a1e37">TILE</text>
+  <text x="300" y="452" font-family="'Space Grotesk','Plus Jakarta Sans',Arial,sans-serif" font-size="46" font-weight="700" fill="#1558d6">ADHESIVE</text>
+  <path d="M300 474h200" stroke="#0a1e37" stroke-width="5" opacity=".2"/>
+  <text x="300" y="508" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="1.5" fill="#0a1e37">GREY · CEMENT BASED</text>
 
   <!-- weight badge -->
-  <circle cx="566" cy="580" r="62" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="13"/>
-  <text x="566" y="594" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="42" font-weight="700" fill="#0b1f3a">20kg</text>
+  <circle cx="566" cy="580" r="62" fill="#ff7a1a" stroke="#0a1e37" stroke-width="13"/>
+  <text x="566" y="594" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="42" font-weight="700" fill="#0a1e37">20kg</text>
 
   <!-- trowel lines -->
-  <path d="M150 610h90M130 640h110M160 670h80" stroke="#0b1f3a" stroke-width="9" stroke-linecap="round" opacity=".3"/>
+  <path d="M150 610h90M130 640h110M160 670h80" stroke="#0a1e37" stroke-width="9" stroke-linecap="round" opacity=".3"/>
 </svg>

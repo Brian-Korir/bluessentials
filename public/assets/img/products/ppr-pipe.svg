@@ -17,22 +17,22 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".45"/>
   <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".36"/>
-  <ellipse cx="400" cy="640" rx="280" ry="36" fill="#0b1f3a" opacity=".09" transform="rotate(-30 400 640)"/>
+  <ellipse cx="400" cy="640" rx="280" ry="36" fill="#0a1e37" opacity=".09" transform="rotate(-30 400 640)"/>
 
   <g transform="rotate(-30 400 400)">
-    <rect x="80" y="322" width="620" height="156" rx="36" fill="url(#green)" stroke="#0b1f3a" stroke-width="14"/>
+    <rect x="80" y="322" width="620" height="156" rx="36" fill="url(#green)" stroke="#0a1e37" stroke-width="14"/>
     <path d="M160 348h470" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
     <!-- blue stripe -->
-    <rect x="150" y="384" width="470" height="20" rx="10" fill="#1b5bff" opacity=".85"/>
+    <rect x="150" y="384" width="470" height="20" rx="10" fill="#1558d6" opacity=".85"/>
     <!-- coupling -->
-    <rect x="470" y="302" width="120" height="196" rx="34" fill="url(#greenDark)" stroke="#0b1f3a" stroke-width="14"/>
+    <rect x="470" y="302" width="120" height="196" rx="34" fill="url(#greenDark)" stroke="#0a1e37" stroke-width="14"/>
     <path d="M500 330v140M530 330v140M560 330v140" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".4"/>
     <!-- open end -->
-    <ellipse cx="86" cy="400" rx="40" ry="78" fill="#2f9e63" stroke="#0b1f3a" stroke-width="14"/>
-    <ellipse cx="86" cy="400" rx="22" ry="52" fill="#eaf8f0" stroke="#0b1f3a" stroke-width="10"/>
+    <ellipse cx="86" cy="400" rx="40" ry="78" fill="#2f9e63" stroke="#0a1e37" stroke-width="14"/>
+    <ellipse cx="86" cy="400" rx="22" ry="52" fill="#eaf8f0" stroke="#0a1e37" stroke-width="10"/>
     <!-- label -->
     <rect x="220" y="330" width="190" height="140" fill="#ffffff" opacity=".72"/>
-    <text x="315" y="392" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="42" font-weight="700" fill="#0b1f3a">PPR</text>
+    <text x="315" y="392" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-size="42" font-weight="700" fill="#0a1e37">PPR</text>
     <text x="315" y="428" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="2" fill="#1c7a48">PN 20 · HOT</text>
   </g>
 </svg>

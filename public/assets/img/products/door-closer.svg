@@ -18,31 +18,31 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="650" cy="140" r="190" fill="#ffffff" opacity=".42"/>
   <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".32"/>
-  <ellipse cx="400" cy="648" rx="270" ry="34" fill="#0b1f3a" opacity=".09"/>
+  <ellipse cx="400" cy="648" rx="270" ry="34" fill="#0a1e37" opacity=".09"/>
 
   <!-- mounting arm -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M270 420 430 250" stroke="#0b1f3a" stroke-width="54"/>
+    <path d="M270 420 430 250" stroke="#0a1e37" stroke-width="54"/>
     <path d="M270 420 430 250" stroke="#cfdbea" stroke-width="32"/>
-    <path d="M430 250 620 250" stroke="#0b1f3a" stroke-width="54"/>
+    <path d="M430 250 620 250" stroke="#0a1e37" stroke-width="54"/>
     <path d="M430 250 620 250" stroke="#cfdbea" stroke-width="32"/>
   </g>
-  <rect x="560" y="200" width="130" height="72" rx="18" fill="url(#steel)" stroke="#0b1f3a" stroke-width="12"/>
-  <circle cx="608" cy="236" r="13" fill="#0b1f3a"/>
-  <circle cx="642" cy="236" r="13" fill="#0b1f3a"/>
-  <circle cx="430" cy="250" r="30" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="12"/>
-  <circle cx="430" cy="250" r="9" fill="#0b1f3a"/>
+  <rect x="560" y="200" width="130" height="72" rx="18" fill="url(#steel)" stroke="#0a1e37" stroke-width="12"/>
+  <circle cx="608" cy="236" r="13" fill="#0a1e37"/>
+  <circle cx="642" cy="236" r="13" fill="#0a1e37"/>
+  <circle cx="430" cy="250" r="30" fill="#ff7a1a" stroke="#0a1e37" stroke-width="12"/>
+  <circle cx="430" cy="250" r="9" fill="#0a1e37"/>
 
   <!-- body -->
   <g transform="rotate(-6 400 480)">
-    <rect x="185" y="395" width="430" height="190" rx="46" fill="url(#body)" stroke="#0b1f3a" stroke-width="14"/>
-    <rect x="215" y="423" width="370" height="134" rx="30" fill="none" stroke="#0b1f3a" stroke-width="6" opacity=".28"/>
-    <rect x="245" y="448" width="310" height="84" rx="20" fill="#0b1f3a"/>
+    <rect x="185" y="395" width="430" height="190" rx="46" fill="url(#body)" stroke="#0a1e37" stroke-width="14"/>
+    <rect x="215" y="423" width="370" height="134" rx="30" fill="none" stroke="#0a1e37" stroke-width="6" opacity=".28"/>
+    <rect x="245" y="448" width="310" height="84" rx="20" fill="#0a1e37"/>
     <text x="400" y="490" text-anchor="middle" font-family="'Space Grotesk','Plus Jakarta Sans',Arial,sans-serif" font-size="40" font-weight="700" letter-spacing="6" fill="#ffffff">BLU</text>
     <text x="400" y="516" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#9fc0ff">DOOR CLOSER</text>
-    <circle cx="168" cy="490" r="18" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+    <circle cx="168" cy="490" r="18" fill="#ff7a1a" stroke="#0a1e37" stroke-width="10"/>
   </g>
-  <g fill="#0b1f3a" opacity=".5">
+  <g fill="#0a1e37" opacity=".5">
     <circle cx="232" cy="432" r="10"/>
     <circle cx="232" cy="552" r="10"/>
     <circle cx="572" cy="562" r="10"/>

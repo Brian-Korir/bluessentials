@@ -17,32 +17,32 @@
   <rect width="800" height="800" fill="url(#bg)"/>
   <circle cx="640" cy="140" r="190" fill="#ffffff" opacity=".42"/>
   <circle cx="110" cy="690" r="130" fill="#ffffff" opacity=".36"/>
-  <ellipse cx="400" cy="700" rx="230" ry="26" fill="#0b1f3a" opacity=".09"/>
+  <ellipse cx="400" cy="700" rx="230" ry="26" fill="#0a1e37" opacity=".09"/>
 
   <!-- left anchor -->
-  <g transform="translate(305 125) rotate(-8)" stroke="#0b1f3a" stroke-width="12" stroke-linejoin="round">
+  <g transform="translate(305 125) rotate(-8)" stroke="#0a1e37" stroke-width="12" stroke-linejoin="round">
     <rect x="-17" y="0" width="34" height="330" fill="url(#steel)"/>
-    <g stroke="#0b1f3a" stroke-width="7" opacity=".7"><path d="M-17 24 17 42M-17 56 17 74M-17 88 17 106M-17 120 17 138" fill="none"/></g>
+    <g stroke="#0a1e37" stroke-width="7" opacity=".7"><path d="M-17 24 17 42M-17 56 17 74M-17 88 17 106M-17 120 17 138" fill="none"/></g>
     <path d="M-50 150 0 128 50 150v46l-50 22-50-22Z" fill="url(#zinc)"/>
-    <circle cx="0" cy="172" r="14" fill="#0b1f3a" opacity=".55"/>
+    <circle cx="0" cy="172" r="14" fill="#0a1e37" opacity=".55"/>
     <rect x="-62" y="240" width="124" height="26" rx="10" fill="url(#steel)"/>
     <path d="M-38 266h76l14 150h-104Z" fill="url(#steel)"/>
-    <path d="M-26 300h52M-30 350h60M-24 398h48" stroke="#0b1f3a" stroke-width="8" opacity=".55" fill="none"/>
+    <path d="M-26 300h52M-30 350h60M-24 398h48" stroke="#0a1e37" stroke-width="8" opacity=".55" fill="none"/>
     <path d="M-38 416h76l-14 64L0 512l-24-32Z" fill="url(#steel)"/>
   </g>
 
   <!-- right anchor -->
-  <g transform="translate(500 150) rotate(9)" stroke="#0b1f3a" stroke-width="12" stroke-linejoin="round">
+  <g transform="translate(500 150) rotate(9)" stroke="#0a1e37" stroke-width="12" stroke-linejoin="round">
     <rect x="-16" y="0" width="32" height="300" fill="url(#steel)"/>
-    <g stroke="#0b1f3a" stroke-width="7" opacity=".7"><path d="M-16 24 16 40M-16 54 16 70M-16 84 16 100M-16 114 16 130" fill="none"/></g>
+    <g stroke="#0a1e37" stroke-width="7" opacity=".7"><path d="M-16 24 16 40M-16 54 16 70M-16 84 16 100M-16 114 16 130" fill="none"/></g>
     <path d="M-46 142 0 122 46 142v42l-46 20-46-20Z" fill="url(#steel)"/>
-    <circle cx="0" cy="162" r="13" fill="#0b1f3a" opacity=".55"/>
+    <circle cx="0" cy="162" r="13" fill="#0a1e37" opacity=".55"/>
     <rect x="-58" y="224" width="116" height="24" rx="10" fill="url(#zinc)"/>
     <path d="M-35 248h70l13 136h-96Z" fill="url(#steel)"/>
-    <path d="M-24 280h48M-28 326h56M-22 370h44" stroke="#0b1f3a" stroke-width="8" opacity=".55" fill="none"/>
+    <path d="M-24 280h48M-28 326h56M-22 370h44" stroke="#0a1e37" stroke-width="8" opacity=".55" fill="none"/>
     <path d="M-35 384h70l-13 58L0 472l-22-30Z" fill="url(#steel)"/>
   </g>
 
-  <rect x="556" y="606" width="148" height="52" rx="26" fill="#1b5bff" stroke="#0b1f3a" stroke-width="10"/>
+  <rect x="556" y="606" width="148" height="52" rx="26" fill="#1558d6" stroke="#0a1e37" stroke-width="10"/>
   <text x="630" y="640" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#ffffff">M10 · 10PK</text>
 </svg>
