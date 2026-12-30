@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Self-adhesive fibreglass mesh tape roll">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d6e2fb"/>
+    </linearGradient>
+    <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe9f6"/>
+    </linearGradient>
+    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#e6eefa"/>
+      <stop offset="1" stop-color="#b8c9dd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <!-- unrolled mesh tail -->
+  <g stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M340 420 610 590l-96 140-246-172Z" fill="url(#mesh)"/>
+  </g>
+  <g stroke="#1b5bff" stroke-width="7" opacity=".55" fill="none">
+    <path d="M360 452 568 588M336 486 544 622M312 520 520 656"/>
+    <path d="M486 548 440 682M418 502 372 636M350 456 304 590"/>
+  </g>
+
+  <!-- roll -->
+  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <circle cx="288" cy="296" r="172" fill="url(#roll)"/>
+    <circle cx="288" cy="296" r="132" fill="none" stroke="#1b5bff" stroke-width="7" opacity=".35"/>
+    <circle cx="288" cy="296" r="96" fill="#eef3fb"/>
+    <circle cx="288" cy="296" r="90" fill="none" stroke="#1b5bff" stroke-width="6" opacity=".35"/>
+    <circle cx="288" cy="296" r="52" fill="url(#roll)"/>
+    <circle cx="288" cy="296" r="18" fill="#ff7a1a"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".7">
+    <path d="M168 214a164 164 0 0 0-34 94"/>
+  </g>
+
+  <rect x="574" y="614" width="150" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="649" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">45 M</text>
+</svg>

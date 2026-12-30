@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Wall mounted stainless steel soap dish">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d6e2fb"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#dce8f5"/>
+      <stop offset=".65" stop-color="#a5b7cd"/>
+      <stop offset="1" stop-color="#7b8fa9"/>
+    </linearGradient>
+    <linearGradient id="wallplate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset=".5" stop-color="#cdd9e8"/>
+      <stop offset="1" stop-color="#93a6bf"/>
+    </linearGradient>
+    <linearGradient id="soap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9a8"/>
+      <stop offset="1" stop-color="#ff9e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <!-- wall plate -->
+    <rect x="180" y="170" width="120" height="430" rx="26" fill="url(#wallplate)"/>
+    <circle cx="240" cy="230" r="20" fill="#e7eef8" stroke-width="9"/>
+    <circle cx="240" cy="540" r="20" fill="#e7eef8" stroke-width="9"/>
+    <!-- support arm -->
+    <path d="M290 350h110v56H290Z" fill="url(#wallplate)"/>
+    <!-- dish -->
+    <path d="M340 360h310a26 26 0 0 1 25 33l-22 92a56 56 0 0 1-54 41H428a56 56 0 0 1-54-42l-34-94a26 26 0 0 1 24-30Z" fill="url(#chrome)"/>
+    <!-- rim -->
+    <rect x="330" y="340" width="330" height="54" rx="27" fill="url(#wallplate)"/>
+    <!-- soap bar -->
+    <rect x="404" y="286" width="190" height="78" rx="39" fill="url(#soap)"/>
+  </g>
+  <g fill="#ffffff" opacity=".8">
+    <circle cx="560" cy="230" r="22"/>
+    <circle cx="610" cy="190" r="13"/>
+    <circle cx="516" cy="192" r="10"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".7">
+    <path d="M384 388h220"/>
+  </g>
+
+  <rect x="574" y="614" width="150" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="649" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">SS 304</text>
+</svg>

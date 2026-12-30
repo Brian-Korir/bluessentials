@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Stainless steel double towel bar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d6e2fb"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#dce8f5"/>
+      <stop offset=".65" stop-color="#a5b7cd"/>
+      <stop offset="1" stop-color="#7b8fa9"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset=".5" stop-color="#cdd9e8"/>
+      <stop offset="1" stop-color="#93a6bf"/>
+    </linearGradient>
+    <linearGradient id="towel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3f1ff"/>
+      <stop offset=".6" stop-color="#b9dcff"/>
+      <stop offset="1" stop-color="#8bbdef"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <!-- wall plates -->
+    <rect x="150" y="250" width="86" height="300" rx="26" fill="url(#plate)"/>
+    <rect x="564" y="250" width="86" height="300" rx="26" fill="url(#plate)"/>
+    <!-- upper bar -->
+    <rect x="176" y="256" width="448" height="46" rx="23" fill="url(#chrome)"/>
+    <!-- lower bar -->
+    <rect x="176" y="466" width="448" height="46" rx="23" fill="url(#chrome)"/>
+    <!-- posts -->
+    <rect x="206" y="240" width="46" height="290" rx="20" fill="url(#plate)"/>
+    <rect x="548" y="240" width="46" height="290" rx="20" fill="url(#plate)"/>
+  </g>
+  <g fill="#e7eef8" stroke="#0b1f3a" stroke-width="8">
+    <circle cx="193" cy="294" r="13"/>
+    <circle cx="607" cy="294" r="13"/>
+    <circle cx="193" cy="506" r="13"/>
+    <circle cx="607" cy="506" r="13"/>
+  </g>
+  <!-- hanging towel on lower bar -->
+  <g stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M286 424h208v150c0 26-22 40-52 40h-58c-34 0-56-18-56-46V452" fill="url(#towel)"/>
+    <path d="M330 490c30 22 82 26 120 0" fill="none" stroke-width="9" opacity=".6"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".8">
+    <path d="M210 268h380M210 478h380"/>
+  </g>
+
+  <rect x="574" y="614" width="150" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="649" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">DOUBLE</text>
+</svg>

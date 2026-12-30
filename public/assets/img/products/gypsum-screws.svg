@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Black phosphate gypsum screws">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d8e3f9"/>
+    </linearGradient>
+    <linearGradient id="black" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b6676"/>
+      <stop offset=".45" stop-color="#2c3544"/>
+      <stop offset="1" stop-color="#131a26"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="690" rx="240" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <!-- left screw -->
+  <g transform="translate(260 180) rotate(-15)" stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M-22 280h44l0 86-22 56-22-56Z" fill="url(#black)"/>
+    <rect x="-22" y="72" width="44" height="210" fill="url(#black)"/>
+    <g stroke="#9fb0c6" stroke-width="8" opacity=".75"><path d="M-22 116 22 140M-22 164 22 188M-22 212 22 236M-22 260 22 280" fill="none"/></g>
+    <path d="M-20 76C-50 60-74 42-86 18C-54 30-28 44-12 66Z" fill="url(#black)"/>
+    <path d="M20 76C50 60 74 42 86 18C54 30 28 44 12 66Z" fill="url(#black)"/>
+    <rect x="-64" y="0" width="128" height="70" rx="28" fill="url(#black)"/>
+    <path d="M-20 35h40M0 15v40" fill="none" stroke="#c7d4e6" stroke-width="11" stroke-linecap="round"/>
+  </g>
+
+  <!-- right screw -->
+  <g transform="translate(545 205) rotate(15)" stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M-20 256h40l0 78-20 50-20-50Z" fill="url(#black)"/>
+    <rect x="-20" y="66" width="40" height="192" fill="url(#black)"/>
+    <g stroke="#9fb0c6" stroke-width="8" opacity=".75"><path d="M-20 106 20 128M-20 149 20 171M-20 192 20 214M-20 235 20 255" fill="none"/></g>
+    <path d="M-18 70C-46 56-68 38-78 16C-48 28-26 40-10 60Z" fill="url(#black)"/>
+    <path d="M18 70C46 56 68 38 78 16C48 28 26 40 10 60Z" fill="url(#black)"/>
+    <rect x="-58" y="0" width="116" height="64" rx="26" fill="url(#black)"/>
+    <path d="M-18 32h36M0 14v36" fill="none" stroke="#c7d4e6" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- center screw (largest) -->
+  <g transform="translate(400 105)" stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <path d="M-26 335h52l0 96-26 62-26-62Z" fill="url(#black)"/>
+    <rect x="-26" y="86" width="52" height="252" fill="url(#black)"/>
+    <g stroke="#a8b9cf" stroke-width="9" opacity=".8"><path d="M-26 134 26 160M-26 188 26 214M-26 242 26 268M-26 296 26 322" fill="none"/></g>
+    <path d="M-24 92C-62 74-92 50-106 22C-66 37-34 54-14 80Z" fill="url(#black)"/>
+    <path d="M24 92C62 74 92 50 106 22C66 37 34 54 14 80Z" fill="url(#black)"/>
+    <rect x="-78" y="0" width="156" height="82" rx="32" fill="url(#black)"/>
+    <path d="M-24 41h48M0 17v48" fill="none" stroke="#c7d4e6" stroke-width="13" stroke-linecap="round"/>
+  </g>
+
+  <rect x="580" y="614" width="166" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="663" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">1000 PCS</text>
+</svg>

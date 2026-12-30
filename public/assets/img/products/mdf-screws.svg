@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="MDF screws, zinc plated">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d8e3f9"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset=".5" stop-color="#c8d5e6"/>
+      <stop offset="1" stop-color="#8a9db7"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe9c2"/>
+      <stop offset=".5" stop-color="#ffc266"/>
+      <stop offset="1" stop-color="#dd8a1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="690" rx="240" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <!-- left screw (gold) -->
+  <g transform="translate(255 190) rotate(-14)" stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M-26 270h52l0 80-26 54-26-54Z" fill="url(#gold)"/>
+    <rect x="-26" y="80" width="52" height="192" fill="url(#gold)"/>
+    <g stroke-width="8" opacity=".7"><path d="M-26 120 26 146M-26 168 26 194M-26 216 26 242" fill="none"/></g>
+    <path d="M-42 64h84l10 24h-104Z" fill="url(#gold)"/>
+    <rect x="-80" y="0" width="160" height="72" rx="24" fill="url(#gold)"/>
+    <path d="M-24 36h48M0 12v48" fill="none" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- right screw (steel) -->
+  <g transform="translate(548 210) rotate(14)" stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M-24 246h48l0 76-24 50-24-50Z" fill="url(#steel)"/>
+    <rect x="-24" y="72" width="48" height="176" fill="url(#steel)"/>
+    <g stroke-width="8" opacity=".7"><path d="M-24 110 24 134M-24 154 24 178M-24 198 24 222" fill="none"/></g>
+    <path d="M-38 56h76l10 22h-96Z" fill="url(#steel)"/>
+    <rect x="-72" y="0" width="144" height="64" rx="22" fill="url(#steel)"/>
+    <path d="M-22 32h44M0 10v44" fill="none" stroke-width="11" stroke-linecap="round"/>
+  </g>
+
+  <!-- center screw (steel, largest) -->
+  <g transform="translate(400 130)" stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <path d="M-29 320h58l0 92-29 60-29-60Z" fill="url(#steel)"/>
+    <rect x="-29" y="92" width="58" height="230" fill="url(#steel)"/>
+    <g stroke-width="9" opacity=".72"><path d="M-29 136 29 164M-29 190 29 218M-29 244 29 272M-29 298 29 322" fill="none"/></g>
+    <path d="M-46 70h92l11 28h-114Z" fill="url(#steel)"/>
+    <rect x="-88" y="0" width="176" height="78" rx="26" fill="url(#steel)"/>
+    <path d="M-26 39h52M0 14v50" fill="none" stroke-width="13" stroke-linecap="round"/>
+  </g>
+
+  <rect x="580" y="614" width="156" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="658" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="23" font-weight="800" fill="#0b1f3a">500 PCS</text>
+</svg>

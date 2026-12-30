@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Flexible metal corner tape roll">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d6e2fb"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4df"/>
+      <stop offset=".6" stop-color="#f3ddb4"/>
+      <stop offset="1" stop-color="#d9b97c"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f9fbff"/>
+      <stop offset=".5" stop-color="#c3d2e3"/>
+      <stop offset="1" stop-color="#8296b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <!-- unrolled corner strip going down-right -->
+  <g stroke="#0b1f3a" stroke-width="13" stroke-linejoin="round">
+    <path d="M330 400 620 640l-66 74L264 474Z" fill="url(#paper)"/>
+    <path d="M368 366 658 606l-38 34L330 400Z" fill="url(#steel)"/>
+  </g>
+  <path d="M420 470 572 598" fill="none" stroke="#0b1f3a" stroke-width="8" opacity=".5"/>
+
+  <!-- roll -->
+  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <circle cx="304" cy="310" r="168" fill="url(#paper)"/>
+    <circle cx="304" cy="310" r="132" fill="none" stroke-width="9" opacity=".55"/>
+    <circle cx="304" cy="310" r="96" fill="none" stroke-width="9" opacity=".55"/>
+    <circle cx="304" cy="310" r="58" fill="#e9f0f9"/>
+    <circle cx="304" cy="310" r="20" fill="#ff7a1a"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".65">
+    <path d="M186 228a160 160 0 0 0-34 92"/>
+  </g>
+
+  <rect x="574" y="614" width="150" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="649" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">30 M</text>
+</svg>

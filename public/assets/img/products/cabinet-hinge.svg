@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Concealed soft-close cabinet hinge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#d6e2fb"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset=".5" stop-color="#d3dfee"/>
+      <stop offset="1" stop-color="#93a6bf"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#d7e3f2"/>
+      <stop offset="1" stop-color="#8ea2bd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="190" fill="#ffffff" opacity=".42"/>
+  <circle cx="120" cy="680" r="130" fill="#ffffff" opacity=".34"/>
+  <ellipse cx="400" cy="692" rx="250" ry="28" fill="#0b1f3a" opacity=".09"/>
+
+  <g stroke="#0b1f3a" stroke-width="14" stroke-linejoin="round">
+    <!-- hinge arm -->
+    <path d="M330 330h300a30 30 0 0 1 30 30v60a30 30 0 0 1-30 30H330Z" fill="url(#steel)"/>
+    <!-- adjustment screw detail -->
+    <circle cx="590" cy="390" r="24" fill="#ff7a1a"/>
+    <!-- mounting plate -->
+    <rect x="440" y="500" width="230" height="96" rx="20" fill="url(#steel)"/>
+    <g fill="#e7eef8" stroke-width="9">
+      <circle cx="490" cy="548" r="16"/>
+      <circle cx="620" cy="548" r="16"/>
+    </g>
+    <!-- hinge cup -->
+    <circle cx="280" cy="390" r="150" fill="url(#cup)"/>
+    <circle cx="280" cy="390" r="104" fill="#e9f0f9"/>
+    <circle cx="280" cy="390" r="34" fill="url(#steel)"/>
+  </g>
+  <g fill="none" stroke="#0b1f3a" stroke-width="9" stroke-linecap="round" opacity=".55">
+    <path d="M190 300a138 138 0 0 0-30 60"/>
+  </g>
+
+  <rect x="574" y="614" width="166" height="52" rx="26" fill="#ff7a1a" stroke="#0b1f3a" stroke-width="10"/>
+  <text x="657" y="648" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="22" font-weight="800" fill="#0b1f3a">35 MM</text>
+</svg>
