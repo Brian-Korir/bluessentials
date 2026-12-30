@@ -319,3 +319,20 @@ first.
 - Drawers close with `Escape`, restore focus to their trigger, and lock page
   scroll while open. `prefers-reduced-motion` is respected.
 - Product tabs and the home showcase tabs support arrow keys, `Home` and `End`.
+
+## Post-action feedback
+
+Feedback is matched to the weight of the action so small steps never feel like
+launch events and important milestones are not easy to miss:
+
+- **Lightweight inline cues** for small steps — cart quantity updates, the admin
+  sign-in greeting and contact-message read/unread toggles. They appear next to
+  the work, use `role="status"`, and fade out automatically.
+- **Action-toasts** for reversible tasks — add to cart (**View cart**), cart
+  item removal and cart clearing (**Undo**), and product/category/settings saves
+  (**View in store**). Action-toasts stay visible longer, pause while hovered or
+  focused, and expose one clear next step. Errors stay inline on admin forms.
+- **Full confirmation states** for high-stakes milestones — completing checkout
+  (`/order/{number}`), sending a contact enquiry, updating an order's
+  status/payment, and changing the admin password. Destructive actions still ask
+  for confirmation before running and report completion with a toast.
