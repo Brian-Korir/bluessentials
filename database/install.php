@@ -18,14 +18,26 @@ $config = require ROOT_PATH . '/app/config.php';
 $db = $config['db'];
 
 try {
+    $dbName = (string) $db['name'];
+    if (!preg_match('/^[A-Za-z0-9_]+$/', $dbName)) {
+        throw new RuntimeException('The database name may only contain letters, digits and underscores.');
+    }
+
     $dsn = sprintf('mysql:host=%s;port=%s;charset=utf8mb4', $db['host'], $db['port']);
     $pdo = new PDO($dsn, (string) $db['user'], (string) $db['pass'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_EMULATE_PREPARES => true,
     ]);
 
-    $pdo->exec((string) file_get_contents(__DIR__ . '/schema.sql'));
-    $pdo->exec((string) file_get_contents(__DIR__ . '/seed.sql'));
+    // The SQL files reference the default database name; point them at the configured one instead.
+    $stripDatabaseStatements = static function (string $sql): string {
+        return (string) preg_replace('/^[ \t]*(?:CREATE\s+DATABASE|USE)\b[^;]*;[ \t]*\r?\n?/mi', '', $sql);
+    };
+
+    $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    $pdo->exec("USE `$dbName`");
+    $pdo->exec($stripDatabaseStatements((string) file_get_contents(__DIR__ . '/schema.sql')));
+    $pdo->exec($stripDatabaseStatements((string) file_get_contents(__DIR__ . '/seed.sql')));
 
     echo "✔ Database `{$db['name']}` installed with demo catalog and settings.\n";
     echo "  Storefront : http://127.0.0.1:8000/\n";
