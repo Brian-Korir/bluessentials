@@ -38,13 +38,47 @@
         window.setTimeout(remove, 400);
     }
     $$('[data-toast]').forEach(function (toast) {
-        var timer = window.setTimeout(function () { dismissToast(toast); }, 6500);
+        var timeout = parseInt(toast.getAttribute('data-toast-timeout') || '6500', 10);
+        if (isNaN(timeout) || timeout < 1000) { timeout = 6500; }
+        var timer = null;
+        function stopTimer() {
+            if (timer !== null) {
+                window.clearTimeout(timer);
+                timer = null;
+            }
+        }
+        function startTimer() {
+            stopTimer();
+            if (toast.classList.contains('is-leaving')) { return; }
+            timer = window.setTimeout(function () { dismissToast(toast); }, timeout);
+        }
         $$('[data-toast-close]', toast).forEach(function (btn) {
             on(btn, 'click', function () {
-                window.clearTimeout(timer);
+                stopTimer();
                 dismissToast(toast);
             });
         });
+        // Give people time to read and use toast actions; pause while hovered or focused.
+        on(toast, 'mouseenter', stopTimer);
+        on(toast, 'mouseleave', startTimer);
+        on(toast, 'focusin', stopTimer);
+        on(toast, 'focusout', startTimer);
+        startTimer();
+    });
+
+    /* ------------------------------------------------------------------
+     * Lightweight inline cues (small-step confirmations)
+     * ------------------------------------------------------------------ */
+    $$('[data-inline-cue]').forEach(function (cue) {
+        var raw = cue.getAttribute('data-inline-cue');
+        var delay = parseInt(raw || '4500', 10);
+        if (isNaN(delay) || delay < 1500) { delay = 4500; }
+        window.setTimeout(function () {
+            cue.classList.add('is-leaving');
+            window.setTimeout(function () {
+                if (cue.parentNode) { cue.parentNode.removeChild(cue); }
+            }, 320);
+        }, delay);
     });
 
     /* ------------------------------------------------------------------
