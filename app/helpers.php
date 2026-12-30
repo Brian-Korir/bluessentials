@@ -543,6 +543,7 @@ function icon(string $name, string $class = ''): string
             'pipe' => '<path d="M4 8h9a4 4 0 0 1 4 4v4"/><rect x="1.5" y="5" width="4" height="6" rx="1.2"/><rect x="14" y="15.5" width="6" height="4" rx="1.2"/><path d="M8 11v.01"/>',
             'screw' => '<path d="m14 3 7 7"/><path d="m10.5 6.5 7 7"/><path d="M13 10 4 19"/><path d="m6 15 3 3"/><path d="m4 19 1 1"/>',
             'inbox' => '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/>',
+            'target' => '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
         ];
     }
 
