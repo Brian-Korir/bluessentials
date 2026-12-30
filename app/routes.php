@@ -52,6 +52,12 @@ $router->get('/admin/categories/{id}/edit', 'AdminCategoryController@edit');
 $router->post('/admin/categories/{id}', 'AdminCategoryController@update');
 $router->post('/admin/categories/{id}/delete', 'AdminCategoryController@destroy');
 
+/* ---------------------------- Admin: messages ---------------------------- */
+$router->get('/admin/messages', 'AdminMessageController@index');
+$router->get('/admin/messages/{id}', 'AdminMessageController@show');
+$router->post('/admin/messages/{id}/read', 'AdminMessageController@toggleRead');
+$router->post('/admin/messages/{id}/delete', 'AdminMessageController@destroy');
+
 /* ----------------------------- Admin: orders ----------------------------- */
 $router->get('/admin/orders', 'AdminOrderController@index');
 $router->get('/admin/orders/{id}', 'AdminOrderController@show');
