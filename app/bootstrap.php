@@ -1,6 +1,6 @@
 <?php
 /**
- * BluEssentials Hardware — application bootstrap.
+ * Blue Essentials Ltd — application bootstrap.
  * Compatible with PHP 7.4+ (no PHP 8-only syntax).
  */
 
