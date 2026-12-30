@@ -35,7 +35,11 @@ class AdminCategoryController
 
         $stmt = db()->prepare('INSERT INTO categories (parent_id, name, slug, description, icon) VALUES (?, ?, ?, ?, ?)');
         $stmt->execute([$data['parent_id'], $data['name'], $data['slug'], $data['description'], $data['icon']]);
-        flash('success', 'Category “' . $data['name'] . '” was created.');
+        flash('success', 'Category "' . $data['name'] . '" was created.', 'toast', [
+            'label' => 'View in store',
+            'url' => url('/shop?category=' . rawurlencode($data['slug'])),
+            'target' => '_blank',
+        ]);
         redirect('/admin/categories');
     }
 
@@ -85,7 +89,11 @@ class AdminCategoryController
 
         $stmt = db()->prepare('UPDATE categories SET parent_id = ?, name = ?, slug = ?, description = ?, icon = ? WHERE id = ?');
         $stmt->execute([$data['parent_id'], $data['name'], $data['slug'], $data['description'], $data['icon'], (int) $category['id']]);
-        flash('success', 'Category updated successfully.');
+        flash('success', 'Category updated successfully.', 'toast', [
+            'label' => 'View in store',
+            'url' => url('/shop?category=' . rawurlencode($data['slug'])),
+            'target' => '_blank',
+        ]);
         redirect('/admin/categories');
     }
 

@@ -52,7 +52,7 @@ class AdminMessageController
         $stmt = db()->prepare('UPDATE contact_messages SET is_read = ? WHERE id = ?');
         $stmt->execute([$newState, (int) $message['id']]);
 
-        flash('success', $newState === 1 ? 'Message marked as read.' : 'Message marked as unread.');
+        flash('success', $newState === 1 ? 'Message marked as read.' : 'Message marked as unread.', 'inline');
         redirect('/admin/messages');
     }
 

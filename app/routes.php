@@ -23,6 +23,7 @@ $router->post('/cart/add', 'CartController@add');
 $router->post('/cart/update', 'CartController@update');
 $router->post('/cart/remove', 'CartController@remove');
 $router->post('/cart/clear', 'CartController@clear');
+$router->post('/cart/undo', 'CartController@undo');
 
 /* -------------------------------- Checkout ------------------------------- */
 $router->get('/checkout', 'CheckoutController@index');

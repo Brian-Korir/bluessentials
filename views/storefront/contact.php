@@ -89,6 +89,36 @@ $invalidAttr = function (string $key) use ($errors): string {
 
         <div class="contact-layout">
             <div class="contact-form-card" id="contact-form">
+                <?php $contactMilestones = take_flashes('milestone'); ?>
+                <?php if (!empty($contactMilestones)): ?>
+                    <?php $milestone = $contactMilestones[0]; ?>
+                    <div class="confirmation-state contact-confirmation" role="status">
+                        <span class="confirmation-icon" aria-hidden="true"><?= icon('check') ?></span>
+                        <span class="eyebrow"><span class="eyebrow-dot"></span> Message received</span>
+                        <h2>Thanks — your message is with our team.</h2>
+                        <p><?= e((string) $milestone['message']) ?></p>
+                        <div class="confirmation-next">
+                            <div class="confirmation-next-item">
+                                <span class="next-step-num">1</span>
+                                <div>
+                                    <strong>We review your list</strong>
+                                    <p>Our sales desk checks stock, pricing and delivery options for your site.</p>
+                                </div>
+                            </div>
+                            <div class="confirmation-next-item">
+                                <span class="next-step-num">2</span>
+                                <div>
+                                    <strong>We get back to you</strong>
+                                    <p>Expect a reply by phone, WhatsApp or email during business hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="confirmation-actions">
+                            <a class="btn btn-outline" href="<?= e(url('/contact')) ?>">Send another message</a>
+                            <a class="btn btn-primary" href="<?= e(url('/shop')) ?>">Continue shopping <?= icon('arrow-right', 'icon-sm') ?></a>
+                        </div>
+                    </div>
+                <?php else: ?>
                 <span class="eyebrow"><span class="eyebrow-dot"></span> Send a message</span>
                 <h2>Tell us what you need.</h2>
                 <p class="contact-form-intro">Fill in the form and our team will get back to you during business hours. Messages go straight to the sales desk.</p>
@@ -147,6 +177,7 @@ $invalidAttr = function (string $key) use ($errors): string {
                         <p class="contact-form-note"><?= icon('shield', 'icon-xs') ?> We only use your details to respond to this enquiry.</p>
                     </div>
                 </form>
+                <?php endif; ?>
             </div>
 
             <div class="contact-side">

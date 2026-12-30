@@ -15,6 +15,17 @@ $initials = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($par
     <p class="admin-page-count">Manage your admin profile and keep your account secure.</p>
 </div>
 
+<?php foreach (take_flashes('milestone') as $milestone): ?>
+    <div class="confirmation-state admin-confirmation" role="status">
+        <span class="confirmation-icon" aria-hidden="true"><?= icon('check') ?></span>
+        <div class="confirmation-body">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Account secured</span>
+            <h3><?= e((string) $milestone['message']) ?></h3>
+            <p>Your new password is active. You’re still signed in on this device — use your new password next time you sign in.</p>
+        </div>
+    </div>
+<?php endforeach; ?>
+
 <div class="account-grid">
     <div class="panel account-profile">
         <div class="account-avatar"><?= e($initials) ?></div>

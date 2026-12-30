@@ -170,19 +170,80 @@ function verify_csrf(): bool
     return is_string($token) && !empty($_SESSION['_csrf']) && hash_equals($_SESSION['_csrf'], $token);
 }
 
-function flash(string $type, string $message): void
+/**
+ * Queue a one-time flash message.
+ *
+ * Tiers:
+ * - null      Context default (errors stay inline in admin, success/info toast)
+ * - 'inline'  Lightweight cue for small steps (consumed by render_inline_cues())
+ * - 'toast'   Action-toast for reversible tasks (optional CTA / undo)
+ * - 'milestone' Full confirmation state for high-stakes milestones
+ *
+ * @param array{label?:string,url?:string,method?:string,target?:string} $action
+ */
+function flash(string $type, string $message, ?string $tier = null, array $action = []): void
 {
     if (!isset($_SESSION['_flash']) || !is_array($_SESSION['_flash'])) {
         $_SESSION['_flash'] = [];
     }
-    $_SESSION['_flash'][] = ['type' => $type, 'message' => $message];
+    $entry = ['type' => $type, 'message' => $message];
+    if ($tier !== null) {
+        $entry['tier'] = $tier;
+    }
+    if (!empty($action['label']) && !empty($action['url'])) {
+        $entry['action'] = $action;
+    }
+    $_SESSION['_flash'][] = $entry;
 }
 
-function take_flashes(): array
+/**
+ * Read and clear queued flashes. Pass a tier to consume only that tier and
+ * leave the rest for the layout (or another section of the page).
+ */
+function take_flashes(?string $tier = null): array
 {
     $flashes = $_SESSION['_flash'] ?? [];
-    unset($_SESSION['_flash']);
-    return is_array($flashes) ? $flashes : [];
+    if (!is_array($flashes)) {
+        unset($_SESSION['_flash']);
+        return [];
+    }
+    if ($tier === null) {
+        unset($_SESSION['_flash']);
+        return array_values($flashes);
+    }
+
+    $matched = [];
+    $remaining = [];
+    foreach ($flashes as $flash) {
+        if (($flash['tier'] ?? null) === $tier) {
+            $matched[] = $flash;
+        } else {
+            $remaining[] = $flash;
+        }
+    }
+    if (empty($remaining)) {
+        unset($_SESSION['_flash']);
+    } else {
+        $_SESSION['_flash'] = array_values($remaining);
+    }
+    return $matched;
+}
+
+/**
+ * Render any queued lightweight inline cues (small-step feedback).
+ */
+function render_inline_cues(): string
+{
+    $html = '';
+    foreach (take_flashes('inline') as $cue) {
+        $type = in_array(($cue['type'] ?? ''), ['success', 'error', 'info'], true) ? $cue['type'] : 'info';
+        $iconName = $type === 'success' ? 'check-circle' : ($type === 'error' ? 'alert' : 'info');
+        $html .= '<div class="inline-cue inline-cue-' . e($type) . '" role="status" data-inline-cue>'
+            . icon($iconName, 'icon-sm')
+            . '<span>' . e((string) ($cue['message'] ?? '')) . '</span>'
+            . '</div>';
+    }
+    return $html;
 }
 
 /* --------------------------------------------------------------------------

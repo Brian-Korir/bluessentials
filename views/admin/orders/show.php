@@ -26,6 +26,17 @@ foreach ($items as $item) {
     </div>
 </div>
 
+<?php foreach (take_flashes('milestone') as $milestone): ?>
+    <div class="confirmation-state admin-confirmation" role="status">
+        <span class="confirmation-icon" aria-hidden="true"><?= icon('check') ?></span>
+        <div class="confirmation-body">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Order updated</span>
+            <h3><?= e((string) $milestone['message']) ?></h3>
+            <p>Order status is now <strong><?= e(order_status_label($order['status'])) ?></strong> and payment is marked <strong><?= e(payment_status_label($order['payment_status'])) ?></strong>. The customer-facing record reflects this immediately.</p>
+        </div>
+    </div>
+<?php endforeach; ?>
+
 <div class="order-detail-grid">
     <div class="admin-stack">
         <div class="panel">

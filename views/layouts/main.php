@@ -14,7 +14,7 @@ $fullTitle = $pageTitle ? $pageTitle . ' — ' . $storeName : $storeName . ' —
     <title><?= e($fullTitle) ?></title>
     <meta name="description" content="<?= e($metaDescription) ?>">
     <?php if ($noindex): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
-    <meta name="theme-color" content="#0b1f3a">
+    <meta name="theme-color" content="#0a1e37">
     <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,21 +32,10 @@ $fullTitle = $pageTitle ? $pageTitle . ' — ' . $storeName : $storeName . ' —
 
 <?php require ROOT_PATH . '/views/partials/footer.php'; ?>
 
-<?php $toasts = take_flashes(); ?>
-<?php if (!empty($toasts)): ?>
-    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false">
-        <?php foreach ($toasts as $toast): ?>
-            <?php $toastType = in_array($toast['type'], ['success', 'error', 'info'], true) ? $toast['type'] : 'info'; ?>
-            <div class="toast toast-<?= e($toastType) ?>" role="status" data-toast>
-                <span class="toast-icon">
-                    <?= $toastType === 'success' ? icon('check-circle') : ($toastType === 'error' ? icon('alert') : icon('info')) ?>
-                </span>
-                <p><?= e($toast['message']) ?></p>
-                <button type="button" class="toast-close" data-toast-close aria-label="Dismiss notification"><?= icon('close') ?></button>
-            </div>
-        <?php endforeach; ?>
-    </div>
-<?php endif; ?>
+<?php
+$toasts = take_flashes();
+require ROOT_PATH . '/views/partials/toasts.php';
+?>
 
 <script src="<?= e(asset('assets/js/app.js')) ?>" defer></script>
 </body>

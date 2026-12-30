@@ -4,6 +4,8 @@
 $total = count($messages);
 ?>
 
+<?= render_inline_cues() ?>
+
 <div class="admin-page-head">
     <p class="admin-page-count">
         <strong><?= (int) $unreadCount ?></strong> unread of <strong><?= (int) $total ?></strong> message<?= $total === 1 ? '' : 's' ?> from the storefront contact form.

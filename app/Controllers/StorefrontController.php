@@ -326,7 +326,7 @@ class StorefrontController
 
         // Honeypot: real visitors never see or fill this field.
         if (trim((string) ($_POST['website'] ?? '')) !== '') {
-            flash('success', 'Thank you — your message has been received. Our team will get back to you during business hours.');
+            flash('success', 'Thank you — your message has been received. Our team will get back to you during business hours.', 'milestone');
             redirect('/contact#contact-form');
         }
 
@@ -366,7 +366,7 @@ class StorefrontController
             $old['message'],
         ]);
 
-        flash('success', 'Thank you — your message has been received. Our team will get back to you during business hours.');
+        flash('success', 'Thank you — your message has been received. Our team will get back to you during business hours.', 'milestone');
         redirect('/contact#contact-form');
     }
 

@@ -9,7 +9,7 @@ $pageTitle = $pageTitle ?? 'Admin sign in';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?> — <?= e($storeName) ?></title>
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0b1f3a">
+    <meta name="theme-color" content="#0a1e37">
     <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

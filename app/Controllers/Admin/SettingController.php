@@ -96,7 +96,11 @@ class AdminSettingController
         }
 
         settings(true);
-        flash('success', 'Store settings were saved.');
+        flash('success', 'Store settings were saved.', 'toast', [
+            'label' => 'View store',
+            'url' => url('/'),
+            'target' => '_blank',
+        ]);
         redirect('/admin/settings');
     }
 

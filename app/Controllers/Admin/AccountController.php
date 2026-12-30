@@ -54,7 +54,7 @@ class AdminAccountController
 
         Auth::updatePassword((int) $user['id'], $new);
         session_regenerate_id(true);
-        flash('success', 'Your password was updated successfully.');
+        flash('success', 'Your password was updated successfully.', 'milestone');
         redirect('/admin/account');
     }
 }

@@ -37,7 +37,7 @@ class AdminAuthController
         }
 
         if (Auth::attempt($email, $password)) {
-            flash('success', 'Welcome back, ' . (string) ($_SESSION['admin_name'] ?? 'Admin') . '.');
+            flash('success', 'Welcome back, ' . (string) ($_SESSION['admin_name'] ?? 'Admin') . '.', 'inline');
             redirect('/admin');
         }
 

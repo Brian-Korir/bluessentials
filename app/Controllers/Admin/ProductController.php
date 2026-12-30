@@ -411,7 +411,12 @@ class AdminProductController
             $this->deleteUploadedImage($currentImage);
         }
 
-        flash('success', $isEdit ? 'Product updated successfully.' : 'Product created successfully.');
+        $productAction = !empty($input['is_active']) ? [
+            'label' => 'View in store',
+            'url' => url('/product/' . $slug),
+            'target' => '_blank',
+        ] : [];
+        flash('success', $isEdit ? 'Product updated successfully.' : 'Product created successfully.', 'toast', $productAction);
         redirect('/admin/products');
     }
 

@@ -28,10 +28,28 @@ class CartController
         }
 
         $result = Cart::add($productId, $quantity);
-        flash($result['ok'] ? 'success' : 'error', $result['message']);
+        if ($result['ok']) {
+            unset($_SESSION['_cart_undo']);
+        }
 
         if ($buyNow && Cart::count() > 0) {
+            if (!$result['ok']) {
+                flash('error', $result['message']);
+            }
             redirect('/checkout');
+        }
+
+        if ($result['ok']) {
+            flash('success', $result['message'], 'toast', [
+                'label' => 'View cart',
+                'url' => url('/cart'),
+            ]);
+        } else {
+            $needsReview = strpos($result['message'], 'available') !== false;
+            flash('error', $result['message'], 'toast', $needsReview ? [
+                'label' => 'Review cart',
+                'url' => url('/cart'),
+            ] : []);
         }
 
         redirect($this->safeReturnPath('/cart'));
@@ -55,7 +73,9 @@ class CartController
         }
 
         if ($updated > 0) {
-            flash('success', 'Your cart has been updated.');
+            unset($_SESSION['_cart_undo']);
+            // Quantity tweaks are small steps: a lightweight inline cue, not a toast.
+            flash('success', 'Your cart has been updated.', 'inline');
         }
         redirect('/cart');
     }
@@ -64,16 +84,49 @@ class CartController
     {
         $productId = (int) ($_POST['product_id'] ?? 0);
         if ($productId > 0) {
-            Cart::remove($productId);
-            flash('success', 'Item removed from your cart.');
+            $before = Cart::raw();
+            if (array_key_exists($productId, $before)) {
+                $_SESSION['_cart_undo'] = ['cart' => $before];
+                Cart::remove($productId);
+                flash('success', 'Item removed from your cart.', 'toast', [
+                    'label' => 'Undo',
+                    'url' => url('/cart/undo'),
+                    'method' => 'post',
+                ]);
+            }
         }
         redirect('/cart');
     }
 
     public function clear(): void
     {
+        $before = Cart::raw();
+        if (!empty($before)) {
+            $_SESSION['_cart_undo'] = ['cart' => $before];
+        }
         Cart::clear();
-        flash('success', 'Your cart is now empty.');
+        flash('success', 'Your cart is now empty.', 'toast', !empty($before) ? [
+            'label' => 'Undo',
+            'url' => url('/cart/undo'),
+            'method' => 'post',
+        ] : []);
+        redirect('/cart');
+    }
+
+    public function undo(): void
+    {
+        $snapshot = $_SESSION['_cart_undo']['cart'] ?? null;
+        unset($_SESSION['_cart_undo']);
+        if (!is_array($snapshot) || empty($snapshot)) {
+            flash('info', 'There was nothing left to restore.', 'inline');
+            redirect('/cart');
+        }
+
+        Cart::restore($snapshot);
+        flash('success', 'Your cart has been restored.', 'toast', [
+            'label' => 'Checkout',
+            'url' => url('/checkout'),
+        ]);
         redirect('/cart');
     }
 

@@ -128,7 +128,7 @@ class AdminOrderController
         $stmt = db()->prepare('UPDATE orders SET status = ?, payment_status = ?, admin_note = ? WHERE id = ?');
         $stmt->execute([$status, $paymentStatus, $adminNote !== '' ? $adminNote : null, (int) $order['id']]);
 
-        flash('success', 'Order ' . $order['order_number'] . ' was updated.');
+        flash('success', 'Order ' . $order['order_number'] . ' was updated.', 'milestone');
         redirect('/admin/orders/' . (int) $order['id']);
     }
 

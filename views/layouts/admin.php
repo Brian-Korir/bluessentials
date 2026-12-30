@@ -33,7 +33,7 @@ $lastGroup = '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?> — Admin · <?= e($storeName) ?></title>
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0b1f3a">
+    <meta name="theme-color" content="#0a1e37">
     <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,11 +105,24 @@ $lastGroup = '';
         </header>
 
         <main class="admin-content" id="adminContent">
-            <?php foreach (take_flashes() as $toast): ?>
-                <?php $toastType = in_array($toast['type'], ['success', 'error', 'info'], true) ? $toast['type'] : 'info'; ?>
-                <div class="admin-alert admin-alert-<?= e($toastType) ?>" role="status">
-                    <?= $toastType === 'success' ? icon('check-circle', 'icon-sm') : ($toastType === 'error' ? icon('alert', 'icon-sm') : icon('info', 'icon-sm')) ?>
-                    <span><?= e($toast['message']) ?></span>
+            <?php
+            $layoutAlerts = [];
+            $layoutToasts = [];
+            foreach (take_flashes() as $flash) {
+                $type = in_array(($flash['type'] ?? ''), ['success', 'error', 'info'], true) ? $flash['type'] : 'info';
+                $tier = $flash['tier'] ?? null;
+                if ($tier === 'toast' || ($tier === null && $type !== 'error')) {
+                    $layoutToasts[] = $flash;
+                } else {
+                    // Errors and any unconsumed inline/milestone flashes stay in the page flow.
+                    $layoutAlerts[] = ['type' => $type, 'message' => (string) ($flash['message'] ?? '')];
+                }
+            }
+            ?>
+            <?php foreach ($layoutAlerts as $alert): ?>
+                <div class="admin-alert admin-alert-<?= e($alert['type']) ?>" role="<?= $alert['type'] === 'error' ? 'alert' : 'status' ?>">
+                    <?= $alert['type'] === 'success' ? icon('check-circle', 'icon-sm') : ($alert['type'] === 'error' ? icon('alert', 'icon-sm') : icon('info', 'icon-sm')) ?>
+                    <span><?= e($alert['message']) ?></span>
                     <button type="button" class="admin-alert-close" data-dismiss-alert aria-label="Dismiss"><?= icon('close', 'icon-sm') ?></button>
                 </div>
             <?php endforeach; ?>
@@ -118,6 +131,12 @@ $lastGroup = '';
         </main>
     </div>
 </div>
+
+<?php
+$toasts = $layoutToasts;
+$toastStackClass = 'toast-stack-admin';
+require ROOT_PATH . '/views/partials/toasts.php';
+?>
 
 <script src="<?= e(asset('assets/js/app.js')) ?>" defer></script>
 </body>

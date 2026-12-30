@@ -15,6 +15,8 @@ $deliveredOrders = (int) $orderStats['delivered_orders'];
 $unreadMessages = unread_message_count();
 ?>
 
+<?= render_inline_cues() ?>
+
 <div class="admin-quickbar">
     <div>
         <h2>Here’s what’s happening in your store.</h2>

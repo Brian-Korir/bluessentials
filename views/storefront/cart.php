@@ -45,6 +45,7 @@ foreach ($lines as $line) {
                 </div>
             </div>
         <?php else: ?>
+            <?= render_inline_cues() ?>
             <div class="cart-layout">
                 <div class="cart-items">
                     <div class="cart-list-head">

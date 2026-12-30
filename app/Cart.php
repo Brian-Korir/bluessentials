@@ -94,6 +94,22 @@ final class Cart
         self::save([]);
     }
 
+    /**
+     * Restore a previously captured cart snapshot (for Undo toasts).
+     */
+    public static function restore(array $cart): void
+    {
+        $clean = [];
+        foreach ($cart as $id => $qty) {
+            $id = (int) $id;
+            $qty = (int) $qty;
+            if ($id > 0 && $qty > 0) {
+                $clean[$id] = min(self::MAX_QTY, $qty);
+            }
+        }
+        self::save($clean);
+    }
+
     public static function count(): int
     {
         $count = 0;
